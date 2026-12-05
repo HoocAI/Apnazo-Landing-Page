@@ -4245,62 +4245,120 @@
       for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
         el.className = 'roam-item';
-        const size = 26 + Math.floor(Math.random() * 28);
+        const size = 22 + Math.floor(Math.random() * 34); // 22px to 55px
+        const radius = size * 0.5;
+        const mass = radius * radius; // Mass proportional to area
         const color = colors[Math.floor(Math.random() * colors.length)];
-        const op = (0.11 + Math.random() * 0.11).toFixed(2);
+        const op = (0.13 + Math.random() * 0.12).toFixed(2);
         el.style.width = size + 'px';
         el.style.height = size + 'px';
         el.style.color = color;
         el.style.opacity = op;
         el.style.left = '0px';
         el.style.top = '0px';
+        el.style.filter = `drop-shadow(0 0 6px ${color}44)`;
         el.innerHTML = icons[i % icons.length];
         container.appendChild(el);
 
+        // Smaller particles move faster, larger/heavier particles move slower (KE ~ 1/2 m v^2)
         const angle = Math.random() * Math.PI * 2;
-        const baseSpeed = 0.15 + Math.random() * 1.45;
+        const speed = (28 / radius) * (0.7 + Math.random() * 0.6);
         particles.push({
           el,
           size,
-          x: Math.random() * Math.max(vw - size, 100),
-          y: Math.random() * Math.max(vh - size, 100),
-          vx: Math.cos(angle) * baseSpeed,
-          vy: Math.sin(angle) * baseSpeed,
-          minSpeed: baseSpeed * 0.7,
-          maxSpeed: baseSpeed * 1.35,
-          wander: 0.015 + Math.random() * 0.045,
+          radius,
+          mass,
+          x: radius + Math.random() * Math.max(vw - size * 2, 100),
+          y: radius + Math.random() * Math.max(vh - size * 2, 100),
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
           rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * (0.2 + Math.random() * 0.65)
+          vrot: (Math.random() - 0.5) * (24 / radius)
         });
       }
 
       function tickRoam() {
         const w = window.innerWidth || 1280;
         const h = window.innerHeight || 720;
+
+        // 1. Move & reflect off viewport walls (like light particles)
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          // Gentle per-particle random wander steering
-          p.vx += (Math.random() - 0.5) * p.wander;
-          p.vy += (Math.random() - 0.5) * p.wander;
-          const spd = Math.hypot(p.vx, p.vy) || 0.01;
-          if (spd > p.maxSpeed) {
-            p.vx = (p.vx / spd) * p.maxSpeed;
-            p.vy = (p.vy / spd) * p.maxSpeed;
-          } else if (spd < p.minSpeed) {
-            p.vx = (p.vx / spd) * p.minSpeed;
-            p.vy = (p.vy / spd) * p.minSpeed;
-          }
-
           p.x += p.vx;
           p.y += p.vy;
           p.rot += p.vrot;
 
-          if (p.x < -p.size) p.x = w;
-          else if (p.x > w) p.x = -p.size;
-          if (p.y < -p.size) p.y = h;
-          else if (p.y > h) p.y = -p.size;
+          if (p.x - p.radius < 0) {
+            p.x = p.radius;
+            p.vx = Math.abs(p.vx);
+          } else if (p.x + p.radius > w) {
+            p.x = w - p.radius;
+            p.vx = -Math.abs(p.vx);
+          }
 
-          p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
+          if (p.y - p.radius < 0) {
+            p.y = p.radius;
+            p.vy = Math.abs(p.vy);
+          } else if (p.y + p.radius > h) {
+            p.y = h - p.radius;
+            p.vy = -Math.abs(p.vy);
+          }
+        }
+
+        // 2. Elastic 2D particle-to-particle collisions (conservation of momentum & KE)
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const a = particles[i];
+            const b = particles[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const distSq = dx * dx + dy * dy;
+            const minDist = a.radius + b.radius;
+
+            if (distSq > 0 && distSq < minDist * minDist) {
+              const dist = Math.sqrt(distSq);
+              const nx = dx / dist;
+              const ny = dy / dist;
+
+              // Separate overlapping particles proportional to inverse mass
+              const overlap = minDist - dist;
+              const totalMass = a.mass + b.mass;
+              a.x -= nx * overlap * (b.mass / totalMass);
+              a.y -= ny * overlap * (b.mass / totalMass);
+              b.x += nx * overlap * (a.mass / totalMass);
+              b.y += ny * overlap * (a.mass / totalMass);
+
+              // Relative velocity along normal
+              const rvx = b.vx - a.vx;
+              const rvy = b.vy - a.vy;
+              const velAlongNormal = rvx * nx + rvy * ny;
+
+              if (velAlongNormal < 0) {
+                const restitution = 1.0; // Perfectly elastic light-particle collision
+                const impulse = (-(1 + restitution) * velAlongNormal) / (1 / a.mass + 1 / b.mass);
+                const ix = impulse * nx;
+                const iy = impulse * ny;
+
+                a.vx -= ix / a.mass;
+                a.vy -= iy / a.mass;
+                b.vx += ix / b.mass;
+                b.vy += iy / b.mass;
+
+                // Subtle spin transfer on impact
+                const spinKick = (Math.random() - 0.5) * 0.4;
+                a.vrot -= spinKick;
+                b.vrot += spinKick;
+              }
+            }
+          }
+        }
+
+        // 3. Render transforms
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const drawX = p.x - p.radius;
+          const drawY = p.y - p.radius;
+          p.el.style.transform = `translate3d(${drawX.toFixed(1)}px, ${drawY.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
         }
         roamRafId = requestAnimationFrame(tickRoam);
       }
