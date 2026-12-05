@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +9,8 @@
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <style>
     :root {
       --brand-blue: #0f43b3;
@@ -39,8 +41,14 @@
       --font-body: 'Inter', -apple-system, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
       min-height: 100vh;
       background: var(--bg);
       color: var(--ink);
@@ -67,6 +75,7 @@
       pointer-events: none;
       overflow: hidden;
     }
+
     .roam-item {
       position: absolute;
       opacity: 0;
@@ -76,25 +85,61 @@
       animation-direction: alternate;
       transition: opacity 0.5s ease;
     }
+
     @keyframes roamDriftA {
-      0%   { transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1); }
-      33%  { transform: translate3d(42px, -36px, 0) rotate(12deg) scale(1.06); }
-      66%  { transform: translate3d(-28px, -68px, 0) rotate(-10deg) scale(0.96); }
-      100% { transform: translate3d(26px, 24px, 0) rotate(8deg) scale(1.04); }
+      0% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+      }
+
+      33% {
+        transform: translate3d(42px, -36px, 0) rotate(12deg) scale(1.06);
+      }
+
+      66% {
+        transform: translate3d(-28px, -68px, 0) rotate(-10deg) scale(0.96);
+      }
+
+      100% {
+        transform: translate3d(26px, 24px, 0) rotate(8deg) scale(1.04);
+      }
     }
+
     @keyframes roamDriftB {
-      0%   { transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1); }
-      33%  { transform: translate3d(-46px, 32px, 0) rotate(-14deg) scale(1.05); }
-      66%  { transform: translate3d(34px, 58px, 0) rotate(10deg) scale(0.94); }
-      100% { transform: translate3d(-22px, -30px, 0) rotate(-6deg) scale(1.02); }
+      0% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+      }
+
+      33% {
+        transform: translate3d(-46px, 32px, 0) rotate(-14deg) scale(1.05);
+      }
+
+      66% {
+        transform: translate3d(34px, 58px, 0) rotate(10deg) scale(0.94);
+      }
+
+      100% {
+        transform: translate3d(-22px, -30px, 0) rotate(-6deg) scale(1.02);
+      }
     }
+
     @keyframes roamDriftC {
-      0%   { transform: translate3d(0px, 0px, 0) rotate(0deg) scale(0.98); }
-      50%  { transform: translate3d(55px, 40px, 0) rotate(16deg) scale(1.08); }
-      100% { transform: translate3d(-40px, -25px, 0) rotate(-12deg) scale(1); }
+      0% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(0.98);
+      }
+
+      50% {
+        transform: translate3d(55px, 40px, 0) rotate(16deg) scale(1.08);
+      }
+
+      100% {
+        transform: translate3d(-40px, -25px, 0) rotate(-12deg) scale(1);
+      }
     }
+
     @media print {
-      #bgRoamingGraphics { display: none !important; }
+      #bgRoamingGraphics {
+        display: none !important;
+      }
     }
 
     .hub-card {
@@ -102,7 +147,7 @@
       border: 1px solid var(--border);
       border-radius: 28px;
       overflow: hidden;
-      box-shadow: 0 20px 45px -10px rgba(15, 67, 179, 0.08), 0 4px 12px rgba(0,0,0,0.03);
+      box-shadow: 0 20px 45px -10px rgba(15, 67, 179, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
       display: grid;
       grid-template-columns: 310px 240px 1fr;
       min-height: 720px;
@@ -111,6 +156,7 @@
     .hub-card.post-submission {
       grid-template-columns: 310px 1fr;
     }
+
     .hub-card.post-submission .stepper-col {
       display: none !important;
     }
@@ -119,6 +165,7 @@
       .hub-card {
         grid-template-columns: 270px 210px 1fr;
       }
+
       .hub-card.post-submission {
         grid-template-columns: 270px 1fr;
       }
@@ -138,17 +185,20 @@
       gap: 14px;
       flex-wrap: wrap;
     }
+
     .doc-reg-link-card h5 {
       margin: 0 0 2px;
       font-size: 13.5px;
       font-weight: 700;
       color: var(--dark-blue);
     }
+
     .doc-reg-link-card p {
       margin: 0;
       font-size: 12px;
       color: var(--muted);
     }
+
     .btn-doc-reg-cta {
       background: var(--brand-orange);
       color: #ffffff;
@@ -163,6 +213,7 @@
       white-space: nowrap;
       transition: all 0.2s ease;
     }
+
     .btn-doc-reg-cta:hover {
       background: var(--brand-orange-hover);
       transform: translateY(-1px);
@@ -176,6 +227,7 @@
         border-radius: 18px;
         margin: 12px 0;
       }
+
       .hub-container {
         margin: 8px auto;
         padding: 0 8px;
@@ -273,6 +325,7 @@
       cursor: pointer;
       width: 100%;
     }
+
     .lang-picker option {
       background: #081c4c;
       color: #ffffff;
@@ -283,10 +336,12 @@
       gap: 16px;
       font-size: 12px;
     }
+
     .sidebar-links a {
       color: rgba(255, 255, 255, 0.65);
       text-decoration: none;
     }
+
     .sidebar-links a:hover {
       color: #ffffff;
       text-decoration: underline;
@@ -480,7 +535,9 @@
     }
 
     @media (max-width: 640px) {
-      .form-grid-2, .form-grid-3 {
+
+      .form-grid-2,
+      .form-grid-3 {
         grid-template-columns: 1fr;
       }
     }
@@ -543,7 +600,9 @@
       padding-left: 48px !important;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus,
+    select:focus,
+    textarea:focus {
       border-color: var(--brand-orange);
       box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.15);
     }
@@ -576,11 +635,13 @@
       border-bottom: 1px solid #f1f5f9;
       transition: background 0.15s;
     }
+
     .dropdown-item:hover {
       background: #f8fafc;
       color: var(--brand-orange);
       font-weight: 600;
     }
+
     .dropdown-item .badge {
       font-size: 11px;
       background: #e2e8f0;
@@ -613,7 +674,7 @@
     .business-block:hover {
       border-color: #94a3b8;
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
     }
 
     .business-block.selected {
@@ -689,7 +750,8 @@
       margin-bottom: 14px;
     }
 
-    .doc-upload-box:hover, .doc-upload-box.dragover {
+    .doc-upload-box:hover,
+    .doc-upload-box.dragover {
       border-color: var(--brand-orange);
       background: var(--brand-orange-light);
     }
@@ -810,6 +872,7 @@
       gap: 6px;
       transition: all 0.15s;
     }
+
     .btn-upload-logo:hover {
       border-color: var(--brand-orange);
       color: var(--brand-orange);
@@ -858,6 +921,7 @@
       white-space: nowrap;
       transition: all 0.15s;
     }
+
     .btn-location-pill:hover {
       background: #ffedd5;
       border-color: #fdba74;
@@ -910,6 +974,7 @@
       gap: 6px;
       transition: all 0.2s;
     }
+
     .btn-back:hover {
       background: #f8fafc;
       border-color: #94a3b8;
@@ -930,11 +995,13 @@
       transition: all 0.2s;
       box-shadow: 0 4px 14px rgba(255, 122, 0, 0.25);
     }
+
     .btn-save-continue:hover:not(:disabled) {
       background: var(--brand-orange-hover);
       transform: translateY(-1px);
       box-shadow: 0 6px 18px rgba(255, 122, 0, 0.35);
     }
+
     .btn-save-continue:disabled,
     .btn-save-continue.btn-disabled {
       background: #f1f5f9 !important;
@@ -950,8 +1017,11 @@
       size: A4 portrait;
       margin: 10mm 12mm 10mm 12mm;
     }
+
     @media print {
-      html, body {
+
+      html,
+      body {
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -960,9 +1030,11 @@
         print-color-adjust: exact !important;
         height: auto !important;
       }
-      body > *:not(#printSummaryCard) {
+
+      body>*:not(#printSummaryCard) {
         display: none !important;
       }
+
       #printSummaryCard {
         display: block !important;
         position: static !important;
@@ -974,6 +1046,7 @@
         box-shadow: none !important;
         background: #ffffff !important;
       }
+
       .dossier-page {
         box-sizing: border-box !important;
         width: 100% !important;
@@ -985,6 +1058,7 @@
         justify-content: flex-start !important;
         padding-bottom: 25px !important;
       }
+
       .dossier-page-break {
         page-break-after: always !important;
         break-after: page !important;
@@ -993,11 +1067,13 @@
         padding: 0 !important;
         border: none !important;
       }
+
       .print-section {
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         margin-bottom: 6px !important;
       }
+
       .doc-table {
         width: 100% !important;
         border-collapse: collapse !important;
@@ -1005,26 +1081,32 @@
         font-size: 10.5px !important;
         line-height: 1.35 !important;
       }
-      .doc-table th, .doc-table td {
+
+      .doc-table th,
+      .doc-table td {
         border: 1px solid #cbd5e1 !important;
         padding: 4.5px 8px !important;
         text-align: left !important;
         vertical-align: middle !important;
       }
+
       .doc-table th {
         background: #f1f5f9 !important;
         color: #0f172a !important;
         font-weight: 700 !important;
       }
+
       .doc-table td.doc-label {
         background: #f8fafc !important;
         color: #334155 !important;
         font-weight: 600 !important;
       }
+
       .doc-table td.doc-val {
         color: #0f172a !important;
         font-weight: 700 !important;
       }
+
       .doc-section-title {
         font-size: 10.5px !important;
         font-weight: 800 !important;
@@ -1058,9 +1140,11 @@
       z-index: 5;
       box-shadow: 0 2px 8px rgba(255, 122, 0, 0.25);
     }
+
     .btn-inline-otp:hover:not(:disabled) {
       background: var(--brand-orange-hover);
     }
+
     .btn-inline-otp:disabled,
     .btn-inline-otp.btn-disabled {
       background: #e2e8f0 !important;
@@ -1069,6 +1153,7 @@
       box-shadow: none !important;
       pointer-events: none !important;
     }
+
     .btn-inline-otp.verified {
       background: #dcfce7 !important;
       color: #15803d !important;
@@ -1109,6 +1194,7 @@
       overflow: hidden;
       white-space: nowrap;
     }
+
     .btn-need-assistance .assist-text {
       max-width: 0px;
       opacity: 0;
@@ -1116,12 +1202,14 @@
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       overflow: hidden;
     }
+
     .btn-need-assistance.expanded .assist-text,
     .btn-need-assistance:hover .assist-text {
       max-width: 140px;
       opacity: 1;
       margin-left: 8px;
     }
+
     .btn-need-assistance:hover {
       background: var(--brand-blue);
       transform: scale(1.04);
@@ -1139,6 +1227,7 @@
       gap: 10px;
       pointer-events: none;
     }
+
     .toast {
       pointer-events: auto;
       min-width: 280px;
@@ -1148,23 +1237,33 @@
       border-radius: 14px;
       padding: 14px 18px;
       border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
       display: flex;
       align-items: flex-start;
       gap: 12px;
       animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       transition: all 0.25s ease;
     }
+
     @keyframes toastIn {
-      from { transform: translateX(100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
     }
+
     .toast-title {
       font-size: 13.5px;
       font-weight: 700;
       color: var(--ink-dark);
       margin-bottom: 2px;
     }
+
     .toast-message {
       font-size: 12.5px;
       color: var(--muted);
@@ -1176,12 +1275,21 @@
       display: none;
       animation: fadeIn 0.2s ease;
     }
+
     .step-view.active {
       display: block;
     }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* OTP Code inputs */
@@ -1190,6 +1298,7 @@
       gap: 10px;
       margin: 16px 0;
     }
+
     .otp-boxes input {
       width: 48px;
       height: 52px;
@@ -1206,6 +1315,7 @@
       gap: 8px;
       margin-top: 10px;
     }
+
     .quick-suggest-row {
       margin-top: 10px;
       font-size: 12px;
@@ -1215,6 +1325,7 @@
       align-items: center;
       gap: 6px;
     }
+
     .quick-suggest-chip {
       background: #ffffff;
       border: 1px dashed #cbd5e1;
@@ -1229,11 +1340,13 @@
       align-items: center;
       gap: 4px;
     }
+
     .quick-suggest-chip:hover {
       background: rgba(15, 67, 179, 0.08);
       border-color: var(--brand-blue);
       border-style: solid;
     }
+
     .cat-chip {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
@@ -1246,16 +1359,19 @@
       gap: 6px;
       color: var(--ink);
     }
+
     .cat-chip .remove-cat {
       cursor: pointer;
       font-size: 14px;
       color: var(--muted);
     }
+
     .cat-chip .remove-cat:hover {
       color: var(--danger);
     }
   </style>
 </head>
+
 <body>
 
   <!-- Toast Container -->
@@ -1264,32 +1380,43 @@
   <!-- Category-Themed Roaming Graphics Layer Behind Form -->
   <div id="bgRoamingGraphics" aria-hidden="true"></div>
 
-    <!-- Need Assistance Floating Button (Auto-collapsible & Hover-expanding) -->
+  <!-- Need Assistance Floating Button (Auto-collapsible & Hover-expanding) -->
   <a href="javascript:void(0)" class="btn-need-assistance expanded" id="assistBtn" title="Call Apnazo Support">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+      <path
+        d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+    </svg>
     <span class="assist-text">Need Assistance?</span>
   </a>
 
   <div class="hub-container">
     <div class="hub-card" id="hubCard">
 
-            <!-- ================= COLUMN 1: APNAZO BLUE SIDEBAR ================= -->
+      <!-- ================= COLUMN 1: APNAZO BLUE SIDEBAR ================= -->
       <aside class="brand-sidebar">
         <div class="brand-header-group">
           <a href="/" class="brand-logo-wrap" style="align-items:flex-start;">
-            <div style="background:#ffffff; border-radius:20px; padding:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,0.18); margin-bottom:12px; width:100%; max-width:260px;">
-              <img src="/images/apnazo-logo.png" alt="Apnazo Logo" style="width:100%; max-height:170px; object-fit:contain;">
+            <div
+              style="background:#ffffff; border-radius:20px; padding:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,0.18); margin-bottom:12px; width:100%; max-width:260px;">
+              <img src="/images/apnazo-logo.png" alt="Apnazo Logo"
+                style="width:100%; max-height:170px; object-fit:contain;">
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-family:var(--font-display); font-size:16px; font-weight:800; color:#ffffff; letter-spacing:-0.02em;">Seller Hub</span>
-              <span style="background:var(--brand-orange); color:#ffffff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:12px; text-transform:uppercase; letter-spacing:0.04em;">Official</span>
+              <span
+                style="font-family:var(--font-display); font-size:16px; font-weight:800; color:#ffffff; letter-spacing:-0.02em;">Seller
+                Hub</span>
+              <span
+                style="background:var(--brand-orange); color:#ffffff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:12px; text-transform:uppercase; letter-spacing:0.04em;">Official</span>
             </div>
             <div style="font-size:12px; color:rgba(255,255,255,0.7); font-weight:500;">Sab Kuch Apno Ke Liye</div>
           </a>
 
           <div class="hero-pitch">
             <h2>Grow your business with Apnazo</h2>
-            <p>Offer your customers the delight of your products and the convenience of quick local deliveries in Rourkela!</p>
+            <p>Offer your customers the delight of your products and the convenience of quick local deliveries in
+              Rourkela!</p>
           </div>
         </div>
 
@@ -1350,26 +1477,31 @@
 
       <!-- ================= COLUMN 3: MAIN STAGE CONTENT AREA ================= -->
       <main class="main-stage">
-        
+
         <!-- STEP 1: MOBILE OTP VERIFICATION -->
         <div class="step-view active" id="viewStep1">
           <div class="stage-header">
             <h1 class="stage-title">Enter your mobile number</h1>
-            <p class="stage-desc">We will send a 6-digit OTP to verify your account and autosave your onboarding progress.</p>
+            <p class="stage-desc">We will send a 6-digit OTP to verify your account and autosave your onboarding
+              progress.</p>
           </div>
 
           <div class="section-card">
             <div class="field">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <label style="margin:0;">Mobile Number *</label>
-                <button type="button" id="btnChangeMobile" style="display:none; background:none; border:none; color:var(--brand-blue); font-size:12.5px; font-weight:700; cursor:pointer; padding:0; text-decoration:underline;" onclick="enableMobileEdit()">
+                <button type="button" id="btnChangeMobile"
+                  style="display:none; background:none; border:none; color:var(--brand-blue); font-size:12.5px; font-weight:700; cursor:pointer; padding:0; text-decoration:underline;"
+                  onclick="enableMobileEdit()">
                   Change
                 </button>
               </div>
               <div class="input-wrap" style="position:relative;">
                 <span class="input-prefix">+91</span>
-                <input type="tel" id="mobileInput" class="has-prefix" placeholder="Enter 10-digit mobile number" maxlength="10" oninput="handleMobileInput(this)" style="padding-right:116px;">
-                <button type="button" id="btnInlineSendOtp" class="btn-inline-otp" onclick="handleSendOtpClick()" disabled>
+                <input type="tel" id="mobileInput" class="has-prefix" placeholder="Enter 10-digit mobile number"
+                  maxlength="10" oninput="handleMobileInput(this)" style="padding-right:116px;">
+                <button type="button" id="btnInlineSendOtp" class="btn-inline-otp" onclick="handleSendOtpClick()"
+                  disabled>
                   Send OTP
                 </button>
               </div>
@@ -1386,8 +1518,10 @@
                   <input type="text" maxlength="1" class="otp-digit" oninput="moveOtpFocus(this, 5)">
                   <input type="text" maxlength="1" class="otp-digit" oninput="moveOtpFocus(this, 6)">
                 </div>
-                <div style="font-size: 12.5px; color: var(--muted); margin-top: 8px; display:flex; align-items:center; justify-content:space-between;">
-                  <span>Resend in <strong id="resendCountdown" style="color:var(--brand-orange); cursor:pointer;" onclick="handleResendClick()">25s</strong></span>
+                <div
+                  style="font-size: 12.5px; color: var(--muted); margin-top: 8px; display:flex; align-items:center; justify-content:space-between;">
+                  <span>Resend in <strong id="resendCountdown" style="color:var(--brand-orange); cursor:pointer;"
+                      onclick="handleResendClick()">25s</strong></span>
                   <span style="font-size:11.5px; color:var(--muted);">Check SMS inbox</span>
                 </div>
               </div>
@@ -1396,18 +1530,25 @@
             <div class="field" style="margin-top: 18px; padding-top: 16px; border-top: 1px dashed #e2e8f0;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <label style="margin:0;">Email ID <span class="opt">Optional</span></label>
-                <span id="emailVerifiedBadge" style="display:none; font-size:11.5px; font-weight:700; color:#15803d; background:#dcfce7; border:1px solid #86efac; padding:2px 8px; border-radius:999px;">&check; Email Verified</span>
+                <span id="emailVerifiedBadge"
+                  style="display:none; font-size:11.5px; font-weight:700; color:#15803d; background:#dcfce7; border:1px solid #86efac; padding:2px 8px; border-radius:999px;">&check;
+                  Email Verified</span>
               </div>
               <div class="input-wrap" style="position:relative;">
-                <input type="email" id="emailInput" placeholder="Enter your email address" oninput="handleEmailInput(this)" style="padding-right:138px;">
-                <button type="button" id="btnInlineSendEmailOtp" class="btn-inline-otp" onclick="handleSendEmailOtpClick()" style="background:linear-gradient(135deg, #0f43b3 0%, #2563eb 100%);">
+                <input type="email" id="emailInput" placeholder="Enter your email address"
+                  oninput="handleEmailInput(this)" style="padding-right:138px;">
+                <button type="button" id="btnInlineSendEmailOtp" class="btn-inline-otp"
+                  onclick="handleSendEmailOtpClick()"
+                  style="background:linear-gradient(135deg, #0f43b3 0%, #2563eb 100%);">
                   Send Email OTP
                 </button>
               </div>
-              <div style="font-size:12px; color:var(--muted); margin-top:6px;">Email verification is optional. You can continue without providing an email address.</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:6px;">Email verification is optional. You can
+                continue without providing an email address.</div>
             </div>
 
-            <div id="emailOtpSection" style="display: none; margin-top: 14px; background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #e2e8f0;">
+            <div id="emailOtpSection"
+              style="display: none; margin-top: 14px; background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #e2e8f0;">
               <div class="field" style="margin-bottom:0;">
                 <label>Enter 6-Digit Email OTP</label>
                 <div class="otp-boxes" style="margin:10px 0;">
@@ -1418,8 +1559,10 @@
                   <input type="text" maxlength="1" class="email-otp-digit" oninput="moveEmailOtpFocus(this, 5)">
                   <input type="text" maxlength="1" class="email-otp-digit" oninput="moveEmailOtpFocus(this, 6)">
                 </div>
-                <div style="font-size: 12px; color: var(--muted); display:flex; align-items:center; justify-content:space-between;">
-                  <span>Resend in <strong id="emailResendCountdown" style="color:var(--brand-blue); cursor:pointer;" onclick="handleEmailResendClick()">25s</strong></span>
+                <div
+                  style="font-size: 12px; color: var(--muted); display:flex; align-items:center; justify-content:space-between;">
+                  <span>Resend in <strong id="emailResendCountdown" style="color:var(--brand-blue); cursor:pointer;"
+                      onclick="handleEmailResendClick()">25s</strong></span>
                   <span style="font-size:11.5px; color:var(--muted);">Independent of mobile OTP</span>
                 </div>
               </div>
@@ -1443,12 +1586,18 @@
         <div class="step-view" id="viewStep2">
           <div class="stage-header">
             <h1 class="stage-title">Select your business</h1>
-            <p class="stage-desc">Choose the primary business category you will operate on Apnazo. You can add extra services later.</p>
+            <p class="stage-desc">Choose the primary business category you will operate on Apnazo. You can add extra
+              services later.</p>
           </div>
 
           <div class="business-block-grid">
             <div class="business-block selected" onclick="selectBusinessBlock('Retail & Grocery', this)">
-              <div class="biz-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></div>
+              <div class="biz-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="8" cy="21" r="1" />
+                  <circle cx="19" cy="21" r="1" />
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                </svg></div>
               <div class="biz-info">
                 <h4>Retail &amp; Grocery</h4>
                 <p>Supermarkets, daily essentials, FMCG &amp; packaged goods</p>
@@ -1457,7 +1606,14 @@
             </div>
 
             <div class="business-block" onclick="selectBusinessBlock('Restaurant & Food', this)">
-              <div class="biz-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+              <div class="biz-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                  <line x1="6" y1="1" x2="6" y2="4" />
+                  <line x1="10" y1="1" x2="10" y2="4" />
+                  <line x1="14" y1="1" x2="14" y2="4" />
+                </svg></div>
               <div class="biz-info">
                 <h4>Restaurant &amp; Food</h4>
                 <p>Hot meals, cloud kitchens, bakery, snacks &amp; beverages</p>
@@ -1466,7 +1622,14 @@
             </div>
 
             <div class="business-block" onclick="selectBusinessBlock('Taxi & City Rides', this)">
-              <div class="biz-icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17h10"/></svg></div>
+              <div class="biz-icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+                  <circle cx="7" cy="17" r="2" />
+                  <circle cx="17" cy="17" r="2" />
+                  <path d="M5 17h10" />
+                </svg></div>
               <div class="biz-info">
                 <h4>Taxi &amp; City Rides</h4>
                 <p>Auto rickshaw, bike taxi, cabs &amp; intercity transport</p>
@@ -1475,7 +1638,11 @@
             </div>
 
             <div class="business-block" onclick="selectBusinessBlock('Home Services & Repairs', this)">
-              <div class="biz-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+              <div class="biz-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg></div>
               <div class="biz-info">
                 <h4>Home Services</h4>
                 <p>Electrician, plumbing, AC repair, cleaning &amp; salon</p>
@@ -1484,7 +1651,11 @@
             </div>
 
             <div class="business-block" onclick="selectBusinessBlock('Fashion & Lifestyle', this)">
-              <div class="biz-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></div>
+              <div class="biz-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+                </svg></div>
               <div class="biz-info">
                 <h4>Fashion &amp; Lifestyle</h4>
                 <p>Clothing, footwear, boutiques, jewellery &amp; cosmetics</p>
@@ -1493,7 +1664,11 @@
             </div>
 
             <div class="business-block" onclick="selectBusinessBlock('Electronics & Mobiles', this)">
-              <div class="biz-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+              <div class="biz-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg></div>
               <div class="biz-info">
                 <h4>Electronics &amp; Mobiles</h4>
                 <p>Smartphones, gadgets, accessories &amp; home appliances</p>
@@ -1504,7 +1679,8 @@
 
           <div class="action-bar">
             <button class="btn-back" onclick="goToStep(1)">&larr; Back</button>
-            <button class="btn-save-continue" id="btnStep2Next" onclick="saveStep2AndContinue()"><span>Save &amp; Next &rarr;</span></button>
+            <button class="btn-save-continue" id="btnStep2Next" onclick="saveStep2AndContinue()"><span>Save &amp; Next
+                &rarr;</span></button>
           </div>
         </div>
 
@@ -1512,21 +1688,32 @@
         <div class="step-view" id="viewStep3">
           <div class="stage-header">
             <h1 class="stage-title" id="s3HeaderTitle">Business details</h1>
-            <p class="stage-desc" id="s3HeaderDesc">Enter the details about your products, store branding, and sales channels.</p>
+            <p class="stage-desc" id="s3HeaderDesc">Enter the details about your products, store branding, and sales
+              channels.</p>
           </div>
 
           <!-- DYNAMIC LOGO SECTION -->
           <div class="logo-uploader-row">
             <div class="logo-avatar-preview" id="logoPreviewBox">
-              <span id="logoFallbackIcon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
+              <span id="logoFallbackIcon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="8" cy="21" r="1" />
+                  <circle cx="19" cy="21" r="1" />
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                </svg></span>
               <img id="logoImg" src="" style="display:none;" alt="Store Logo">
             </div>
             <div class="logo-controls">
               <h4 id="storeLogoTitle">Store Logo / Branding</h4>
               <p id="storeLogoDesc">Upload your store logo or storefront picture for instant customer recognition.</p>
-              <input type="file" id="storeLogoInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(this)">
+              <input type="file" id="storeLogoInput" accept="image/*" style="display:none;"
+                onchange="handleLogoUpload(this)">
               <button type="button" class="btn-upload-logo" onclick="document.getElementById('storeLogoInput').click()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> <span id="storeLogoBtnText">Upload Storefront Logo</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg> <span id="storeLogoBtnText">Upload Storefront Logo</span>
               </button>
             </div>
           </div>
@@ -1534,11 +1721,14 @@
           <!-- CATEGORY & SALES AUTO-SUGGESTIONS (MATCHING BLINKIT REFERENCE IMAGE) -->
           <div class="section-card">
             <h3 class="section-subtitle" id="catSectionTitle">Category &amp; sales details</h3>
-            <p class="section-help" id="catSectionHelp">Add top categories in which you sell your products (Upto 10) *</p>
+            <p class="section-help" id="catSectionHelp">Add top categories in which you sell your products (Upto 10) *
+            </p>
 
             <div class="field">
               <div style="position: relative; width: 100%;">
-                <input type="text" id="categorySearchInput" placeholder="Search your product &amp; category (e.g. Atta, Dairy, Mobile Charger)" oninput="handleCategorySearch(this.value)">
+                <input type="text" id="categorySearchInput"
+                  placeholder="Search your product &amp; category (e.g. Atta, Dairy, Mobile Charger)"
+                  oninput="handleCategorySearch(this.value)">
                 <div class="dropdown-suggestions" id="categorySuggestions"></div>
               </div>
               <div class="category-chip-container" id="categoryChipContainer">
@@ -1552,9 +1742,12 @@
             <!-- DYNAMIC RETAIL CHANNELS (MULTI-ADD) -->
             <div style="margin-top: 24px; margin-bottom: 24px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <label style="font-size:13.5px; font-weight:700; color:var(--ink-dark); margin:0;" id="retailChannelLabel">Retail Channels &amp; Links</label>
+                <label style="font-size:13.5px; font-weight:700; color:var(--ink-dark); margin:0;"
+                  id="retailChannelLabel">Retail Channels &amp; Links</label>
                 <div>
-                  <button type="button" class="quick-suggest-chip" style="font-weight:700; background:#f0fdf4; color:#15803d; border-color:#86efac;" onclick="addRetailChannelRow()" id="btnAddRetailRow">
+                  <button type="button" class="quick-suggest-chip"
+                    style="font-weight:700; background:#f0fdf4; color:#15803d; border-color:#86efac;"
+                    onclick="addRetailChannelRow()" id="btnAddRetailRow">
                     + Add Retail Channel
                   </button>
                 </div>
@@ -1562,7 +1755,8 @@
 
               <div id="retailChannelsContainer" style="display:flex; flex-direction:column; gap:12px;">
                 <!-- Retail Row 1 -->
-                <div class="retail-channel-row form-grid-3" style="align-items:flex-start; background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #e2e8f0; position:relative;">
+                <div class="retail-channel-row form-grid-3"
+                  style="align-items:flex-start; background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #e2e8f0; position:relative;">
                   <div class="field" style="margin:0;">
                     <label style="font-size:12px;" id="retailSelectLabel">Select retail channel</label>
                     <select class="retail-channel-select" onchange="checkCustomOption(this, 'retail')">
@@ -1574,16 +1768,20 @@
                       <option value="Direct Phone Delivery">Direct Phone / Delivery</option>
                       <option value="Other">Other</option>
                     </select>
-                    <input type="text" class="custom-retail-name" placeholder="Enter other channel name" style="display:none; margin-top:6px; font-size:13px; padding:8px 10px;">
+                    <input type="text" class="custom-retail-name" placeholder="Enter other channel name"
+                      style="display:none; margin-top:6px; font-size:13px; padding:8px 10px;">
                   </div>
                   <div class="field" style="margin:0;">
                     <label style="font-size:12px;" id="retailRefLabel">Reference Link</label>
-                    <input type="text" class="retail-ref-link" id="firstRetailRefLink" placeholder="Store or website link">
+                    <input type="text" class="retail-ref-link" id="firstRetailRefLink"
+                      placeholder="Store or website link">
                   </div>
                   <div class="field" style="margin:0;">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                       <label style="font-size:12px;" id="retailSalesLabel">Total monthly sales</label>
-                      <button type="button" class="btn-remove-row" onclick="removeChannelRow(this)" style="display:none; background:none; border:none; color:var(--danger); cursor:pointer; font-weight:800; font-size:16px; padding:0;" title="Remove row">&times;</button>
+                      <button type="button" class="btn-remove-row" onclick="removeChannelRow(this)"
+                        style="display:none; background:none; border:none; color:var(--danger); cursor:pointer; font-weight:800; font-size:16px; padding:0;"
+                        title="Remove row">&times;</button>
                     </div>
                     <select class="retail-sales-select" id="firstRetailSalesSelect">
                       <option value="Below 1 Lakh">Below ₹1,00,000</option>
@@ -1599,9 +1797,12 @@
             <!-- DYNAMIC SOCIAL CHANNELS (MULTI-ADD) -->
             <div style="margin-bottom: 24px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <label style="font-size:13.5px; font-weight:700; color:var(--ink-dark); margin:0;">Social Channels &amp; Links</label>
+                <label style="font-size:13.5px; font-weight:700; color:var(--ink-dark); margin:0;">Social Channels &amp;
+                  Links</label>
                 <div>
-                  <button type="button" class="quick-suggest-chip" style="font-weight:700; background:#f0fdf4; color:#15803d; border-color:#86efac;" onclick="addSocialChannelRow()">
+                  <button type="button" class="quick-suggest-chip"
+                    style="font-weight:700; background:#f0fdf4; color:#15803d; border-color:#86efac;"
+                    onclick="addSocialChannelRow()">
                     + Add Social Channel
                   </button>
                 </div>
@@ -1609,7 +1810,8 @@
 
               <div id="socialChannelsContainer" style="display:flex; flex-direction:column; gap:12px;">
                 <!-- Social Row 1 -->
-                <div class="social-channel-row form-grid-3" style="align-items:flex-start; background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #e2e8f0; position:relative;">
+                <div class="social-channel-row form-grid-3"
+                  style="align-items:flex-start; background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #e2e8f0; position:relative;">
                   <div class="field" style="margin:0;">
                     <label style="font-size:12px;">Select social channel</label>
                     <select class="social-channel-select" onchange="checkCustomOption(this, 'social')">
@@ -1620,7 +1822,8 @@
                       <option value="LinkedIn">LinkedIn</option>
                       <option value="Other">Other</option>
                     </select>
-                    <input type="text" class="custom-social-name" placeholder="Enter other social platform" style="display:none; margin-top:6px; font-size:13px; padding:8px 10px;">
+                    <input type="text" class="custom-social-name" placeholder="Enter other social platform"
+                      style="display:none; margin-top:6px; font-size:13px; padding:8px 10px;">
                   </div>
                   <div class="field" style="margin:0;">
                     <label style="font-size:12px;">Social Media Link</label>
@@ -1629,7 +1832,9 @@
                   <div class="field" style="margin:0;">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                       <label style="font-size:12px;">Follower / User Count</label>
-                      <button type="button" class="btn-remove-row" onclick="removeChannelRow(this)" style="display:none; background:none; border:none; color:var(--danger); cursor:pointer; font-weight:800; font-size:16px; padding:0;" title="Remove row">&times;</button>
+                      <button type="button" class="btn-remove-row" onclick="removeChannelRow(this)"
+                        style="display:none; background:none; border:none; color:var(--danger); cursor:pointer; font-weight:800; font-size:16px; padding:0;"
+                        title="Remove row">&times;</button>
                     </div>
                     <select class="social-followers-select">
                       <option value="1K - 10K">1,000 - 10,000</option>
@@ -1652,7 +1857,8 @@
                 <input type="text" id="bizName" placeholder="e.g. Steel City Supermarket">
               </div>
               <div class="field">
-                <label id="ownerNameLabel">Owner Full Name (As on PAN Card) &ndash; <span class="opt">Optional</span></label>
+                <label id="ownerNameLabel">Owner Full Name (As on PAN Card) &ndash; <span
+                    class="opt">Optional</span></label>
                 <input type="text" id="ownerName" placeholder="e.g. Ramesh Chandra Sahu (Optional)">
               </div>
             </div>
@@ -1662,13 +1868,22 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                   <label style="margin:0; font-size:13px; font-weight:700;">Pin Code *</label>
                   <button type="button" class="btn-location-pill" onclick="detectRealtimeLocation(false)">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
                     <span>Auto-detect</span>
                   </button>
                 </div>
-                <input type="text" id="pincodeInput" placeholder="Enter 6-digit Pincode (e.g. 769001)" maxlength="6" oninput="handlePincodeLookup(this.value)">
+                <input type="text" id="pincodeInput" placeholder="Enter 6-digit Pincode (e.g. 769001)" maxlength="6"
+                  oninput="handlePincodeLookup(this.value)">
                 <div id="pincodeBadge" class="pincode-status-chip">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
                   <span>Enter 6 digits for autofetch</span>
                 </div>
               </div>
@@ -1686,7 +1901,8 @@
 
           <div class="action-bar">
             <button class="btn-back" onclick="goToStep(2)">&larr; Back</button>
-            <button class="btn-save-continue btn-disabled" id="btnStep3Next" onclick="saveStep3AndContinue()"><span>Save &amp; Next &rarr;</span></button>
+            <button class="btn-save-continue btn-disabled" id="btnStep3Next" onclick="saveStep3AndContinue()"><span>Save
+                &amp; Next &rarr;</span></button>
           </div>
         </div>
 
@@ -1694,7 +1910,8 @@
         <div class="step-view" id="viewStep4">
           <div class="stage-header">
             <h1 class="stage-title">Identity &amp; Tax verification</h1>
-            <p class="stage-desc">Verify your legal entity through PAN card and GST or upload a Genuine Alternative Business Document.</p>
+            <p class="stage-desc">Verify your legal entity through PAN card and GST or upload a Genuine Alternative
+              Business Document.</p>
           </div>
 
           <!-- PAN SECTION -->
@@ -1703,7 +1920,8 @@
             <div class="form-grid-2">
               <div class="field">
                 <label>PAN Number (10 Digits) *</label>
-                <input type="text" id="panNumber" placeholder="e.g. ABCDE1234F" maxlength="10" oninput="this.value = this.value.toUpperCase()">
+                <input type="text" id="panNumber" placeholder="e.g. ABCDE1234F" maxlength="10"
+                  oninput="this.value = this.value.toUpperCase()">
               </div>
               <div class="field">
                 <label>Date of Birth / Incorporation *</label>
@@ -1713,16 +1931,28 @@
 
             <!-- Upload Hardcopy of PAN -->
             <div class="doc-reg-link-slot" data-module-id="pan_card" data-position="before_upload"></div>
-            <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Upload Hardcopy of PAN Card *</label>
+            <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Upload Hardcopy of PAN
+              Card *</label>
             <div class="doc-upload-box" onclick="document.getElementById('panFileInput').click()">
-              <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+              <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26"
+                  viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg></span>
               <div class="title">Click to upload or drag &amp; drop PAN copy</div>
               <div class="hint">JPG, PNG, PDF up to 5MB</div>
-              <input type="file" id="panFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleDocUpload(this, 'pan')">
+              <input type="file" id="panFileInput" accept="image/*,.pdf" style="display:none;"
+                onchange="handleDocUpload(this, 'pan')">
             </div>
             <div class="doc-reg-link-slot" data-module-id="pan_card" data-position="after_upload"></div>
             <div class="doc-preview-chip" id="panDocChip">
-              <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span id="panDocName">pan_document.jpg</span></div>
+              <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg> <span id="panDocName">pan_document.jpg</span></div>
               <button class="btn-remove-doc" onclick="removeDoc('pan')">&times;</button>
             </div>
           </div>
@@ -1733,7 +1963,9 @@
             <p class="section-help">Do you have a registered GSTIN for this business?</p>
 
             <div style="display: flex; gap: 12px; margin-bottom: 16px;">
-              <button type="button" class="btn-back" id="hasGstYesBtn" style="background:var(--brand-orange); color:#fff; border-color:var(--brand-orange);" onclick="toggleGstTab(true)">
+              <button type="button" class="btn-back" id="hasGstYesBtn"
+                style="background:var(--brand-orange); color:#fff; border-color:var(--brand-orange);"
+                onclick="toggleGstTab(true)">
                 &check; Yes, I have GST
               </button>
               <button type="button" class="btn-back" id="hasGstNoBtn" onclick="toggleGstTab(false)">
@@ -1746,7 +1978,8 @@
               <div class="form-grid-2">
                 <div class="field">
                   <label>GSTIN (15 Digits) *</label>
-                  <input type="text" id="gstNumber" placeholder="e.g. 21ABCDE1234F1Z5" maxlength="15" oninput="this.value = this.value.toUpperCase()">
+                  <input type="text" id="gstNumber" placeholder="e.g. 21ABCDE1234F1Z5" maxlength="15"
+                    oninput="this.value = this.value.toUpperCase()">
                 </div>
                 <div class="field">
                   <label>GST Expiry / Renewal Date *</label>
@@ -1756,24 +1989,41 @@
 
               <!-- Push Notifications & 15-day Grace Period Notice -->
               <div id="gstGraceAlert" class="expiry-grace-alert" style="display:none;">
-                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+                <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg></span>
                 <div>
                   <strong>GST Expiry Alert &amp; 15-Day Grace Period:</strong>
-                  <div id="gstGraceText">Push alerts scheduled 15 days before expiry. Grace period guarantees uninterrupted orders.</div>
+                  <div id="gstGraceText">Push alerts scheduled 15 days before expiry. Grace period guarantees
+                    uninterrupted orders.</div>
                 </div>
               </div>
 
               <div class="doc-reg-link-slot" data-module-id="gst_registration" data-position="before_upload"></div>
-              <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px; margin-top:14px;">Upload Hardcopy of GST Certificate *</label>
+              <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px; margin-top:14px;">Upload
+                Hardcopy of GST Certificate *</label>
               <div class="doc-upload-box" onclick="document.getElementById('gstFileInput').click()">
-                <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26"
+                    viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg></span>
                 <div class="title">Upload GST Registration Certificate</div>
                 <div class="hint">JPG, PNG, PDF up to 5MB</div>
-                <input type="file" id="gstFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleDocUpload(this, 'gst')">
+                <input type="file" id="gstFileInput" accept="image/*,.pdf" style="display:none;"
+                  onchange="handleDocUpload(this, 'gst')">
               </div>
               <div class="doc-reg-link-slot" data-module-id="gst_registration" data-position="after_upload"></div>
               <div class="doc-preview-chip" id="gstDocChip">
-                <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span id="gstDocName">gst_certificate.pdf</span></div>
+                <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg> <span id="gstDocName">gst_certificate.pdf</span></div>
                 <button class="btn-remove-doc" onclick="removeDoc('gst')">&times;</button>
               </div>
             </div>
@@ -1795,17 +2045,30 @@
                 <input type="text" id="genuineDocNum" placeholder="e.g. UDYAM-OD-27-0012345">
               </div>
 
-              <div class="doc-reg-link-slot" data-module-id="genuine_business_proof" data-position="before_upload"></div>
-              <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Upload Hardcopy of Genuine Business Document *</label>
+              <div class="doc-reg-link-slot" data-module-id="genuine_business_proof" data-position="before_upload">
+              </div>
+              <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Upload Hardcopy of
+                Genuine Business Document *</label>
               <div class="doc-upload-box" onclick="document.getElementById('genuineFileInput').click()">
-                <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+                <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26"
+                    viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg></span>
                 <div class="title">Upload Genuine Proof of Business</div>
                 <div class="hint">JPG, PNG, PDF up to 5MB</div>
-                <input type="file" id="genuineFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleDocUpload(this, 'genuine')">
+                <input type="file" id="genuineFileInput" accept="image/*,.pdf" style="display:none;"
+                  onchange="handleDocUpload(this, 'genuine')">
               </div>
               <div class="doc-reg-link-slot" data-module-id="genuine_business_proof" data-position="after_upload"></div>
               <div class="doc-preview-chip" id="genuineDocChip">
-                <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span id="genuineDocName">genuine_document.pdf</span></div>
+                <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg> <span id="genuineDocName">genuine_document.pdf</span></div>
                 <button class="btn-remove-doc" onclick="removeDoc('genuine')">&times;</button>
               </div>
             </div>
@@ -1813,7 +2076,8 @@
 
           <div class="action-bar">
             <button class="btn-back" onclick="goToStep(3)">&larr; Back</button>
-            <button class="btn-save-continue btn-disabled" id="btnStep4Next" onclick="saveStep4AndContinue()"><span>Save &amp; Next &rarr;</span></button>
+            <button class="btn-save-continue btn-disabled" id="btnStep4Next" onclick="saveStep4AndContinue()"><span>Save
+                &amp; Next &rarr;</span></button>
           </div>
         </div>
 
@@ -1821,7 +2085,8 @@
         <div class="step-view" id="viewStep5">
           <div class="stage-header">
             <h1 class="stage-title">Bank account for payouts</h1>
-            <p class="stage-desc">Daily sales earnings and ride fares will be deposited directly to this account via T+2 automated payout settlements.</p>
+            <p class="stage-desc">Daily sales earnings and ride fares will be deposited directly to this account via T+2
+              automated payout settlements.</p>
           </div>
 
           <div class="section-card">
@@ -1839,7 +2104,8 @@
             <div class="form-grid-2">
               <div class="field">
                 <label>IFSC Code *</label>
-                <input type="text" id="bankIfsc" placeholder="e.g. SBIN0001244" maxlength="11" oninput="this.value = this.value.toUpperCase()">
+                <input type="text" id="bankIfsc" placeholder="e.g. SBIN0001244" maxlength="11"
+                  oninput="this.value = this.value.toUpperCase()">
               </div>
               <div class="field">
                 <label>Account Holder / Beneficiary Name *</label>
@@ -1849,31 +2115,45 @@
 
             <!-- Upload Hardcopy of Passbook / Cheque -->
             <div class="doc-reg-link-slot" data-module-id="bank_proof" data-position="before_upload"></div>
-            <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Upload Hardcopy of Cancelled Cheque or Passbook *</label>
+            <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Upload Hardcopy of
+              Cancelled Cheque or Passbook *</label>
             <div class="doc-upload-box" onclick="document.getElementById('bankFileInput').click()">
-              <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+              <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26"
+                  viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg></span>
               <div class="title">Upload Cancelled Cheque or Bank Passbook</div>
               <div class="hint">JPG, PNG, PDF showing Account Number &amp; IFSC</div>
-              <input type="file" id="bankFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleDocUpload(this, 'bank')">
+              <input type="file" id="bankFileInput" accept="image/*,.pdf" style="display:none;"
+                onchange="handleDocUpload(this, 'bank')">
             </div>
             <div class="doc-reg-link-slot" data-module-id="bank_proof" data-position="after_upload"></div>
             <div class="doc-preview-chip" id="bankDocChip">
-              <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span id="bankDocName">cancelled_cheque.jpg</span></div>
+              <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg> <span id="bankDocName">cancelled_cheque.jpg</span></div>
               <button class="btn-remove-doc" onclick="removeDoc('bank')">&times;</button>
             </div>
           </div>
 
           <div class="action-bar">
             <button class="btn-back" onclick="goToStep(4)">&larr; Back</button>
-            <button class="btn-save-continue btn-disabled" id="btnStep5Next" onclick="saveStep5AndContinue()"><span>Save &amp; Next &rarr;</span></button>
+            <button class="btn-save-continue btn-disabled" id="btnStep5Next" onclick="saveStep5AndContinue()"><span>Save
+                &amp; Next &rarr;</span></button>
           </div>
         </div>
 
-                <!-- STEP 6: DYNAMIC CATEGORY LICENCE (ADAPTIVE TO BUSINESS CATEGORY) -->
+        <!-- STEP 6: DYNAMIC CATEGORY LICENCE (ADAPTIVE TO BUSINESS CATEGORY) -->
         <div class="step-view" id="viewStep6">
           <div class="stage-header">
             <h1 class="stage-title" id="s6HeaderTitle">Category licence &amp; Food FSSAI</h1>
-            <p class="stage-desc" id="s6HeaderDesc">Food, grocery, restaurant, and pharmacy businesses require a valid licence or registration certificate.</p>
+            <p class="stage-desc" id="s6HeaderDesc">Food, grocery, restaurant, and pharmacy businesses require a valid
+              licence or registration certificate.</p>
           </div>
 
           <div class="section-card">
@@ -1901,34 +2181,56 @@
 
             <!-- FSSAI Expiry & 15-Day Grace Period Alert -->
             <div id="fssaiGraceAlert" class="expiry-grace-alert" style="display:none;">
-              <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+              <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg></span>
               <div>
                 <strong>Licence Expiry &amp; 15-Day Grace Period:</strong>
-                <div id="fssaiGraceText">Push alerts scheduled 15 days before expiry. Grace period guarantees uninterrupted orders.</div>
+                <div id="fssaiGraceText">Push alerts scheduled 15 days before expiry. Grace period guarantees
+                  uninterrupted orders.</div>
               </div>
             </div>
 
             <!-- Upload Hardcopy of Category Licence / ID -->
-            <div class="doc-reg-link-slot" id="s6DocLinkBefore" data-module-id="fssai_licence" data-position="before_upload"></div>
-            <div class="doc-reg-link-slot" id="s6RcLinkBefore" data-module-id="vehicle_rc" data-position="before_upload"></div>
-            <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px; margin-top:14px;" id="s6UploadLabel">Upload Hardcopy of FSSAI / Category Licence *</label>
+            <div class="doc-reg-link-slot" id="s6DocLinkBefore" data-module-id="fssai_licence"
+              data-position="before_upload"></div>
+            <div class="doc-reg-link-slot" id="s6RcLinkBefore" data-module-id="vehicle_rc"
+              data-position="before_upload"></div>
+            <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px; margin-top:14px;"
+              id="s6UploadLabel">Upload Hardcopy of FSSAI / Category Licence *</label>
             <div class="doc-upload-box" onclick="document.getElementById('fssaiFileInput').click()">
-              <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+              <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26"
+                  viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg></span>
               <div class="title" id="s6UploadTitle">Upload Licence / FSSAI Certificate</div>
               <div class="hint">JPG, PNG, PDF up to 5MB</div>
-              <input type="file" id="fssaiFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleDocUpload(this, 'fssai')">
+              <input type="file" id="fssaiFileInput" accept="image/*,.pdf" style="display:none;"
+                onchange="handleDocUpload(this, 'fssai')">
             </div>
-            <div class="doc-reg-link-slot" id="s6DocLinkAfter" data-module-id="fssai_licence" data-position="after_upload"></div>
-            <div class="doc-reg-link-slot" id="s6RcLinkAfter" data-module-id="vehicle_rc" data-position="after_upload"></div>
+            <div class="doc-reg-link-slot" id="s6DocLinkAfter" data-module-id="fssai_licence"
+              data-position="after_upload"></div>
+            <div class="doc-reg-link-slot" id="s6RcLinkAfter" data-module-id="vehicle_rc" data-position="after_upload">
+            </div>
             <div class="doc-preview-chip" id="fssaiDocChip">
-              <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span id="fssaiDocName">licence_document.pdf</span></div>
+              <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg> <span id="fssaiDocName">licence_document.pdf</span></div>
               <button class="btn-remove-doc" onclick="removeDoc('fssai')">&times;</button>
             </div>
           </div>
 
           <div class="action-bar">
             <button class="btn-back" onclick="goToStep(5)">&larr; Back</button>
-            <button class="btn-save-continue btn-disabled" id="btnStep6Next" onclick="saveStep6AndContinue()"><span>Save &amp; Next &rarr;</span></button>
+            <button class="btn-save-continue btn-disabled" id="btnStep6Next" onclick="saveStep6AndContinue()"><span>Save
+                &amp; Next &rarr;</span></button>
           </div>
         </div>
 
@@ -1940,18 +2242,25 @@
           </div>
 
           <div class="section-card">
-            <div style="background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:18px; max-height:260px; overflow-y:auto; font-size:13px; line-height:1.6; color:var(--ink-dark); margin-bottom:18px;" id="agreementTextBox">
+            <div
+              style="background:#f8fafc; border:1px solid var(--border); border-radius:14px; padding:18px; max-height:260px; overflow-y:auto; font-size:13px; line-height:1.6; color:var(--ink-dark); margin-bottom:18px;"
+              id="agreementTextBox">
               <strong>APNAZO SUPER APP MERCHANT &amp; PARTNER AGREEMENT (v1.2)</strong><br><br>
-              <strong>1. Commission:</strong> Standard 5% - 10% commission. 0% promotional commission for first 30 days.<br>
+              <strong>1. Commission:</strong> Standard 5% - 10% commission. 0% promotional commission for first 30
+              days.<br>
               <strong>2. Automated Payouts:</strong> T+2 days automated direct credit to verified bank account.<br>
-              <strong>3. Return &amp; Replacements:</strong> Standard 24-hour return &amp; replacement policy for groceries and damaged goods.<br>
-              <strong>4. Statutory Compliance:</strong> Food sellers agree to keep FSSAI active. 15-day grace period is provided for renewals.<br>
+              <strong>3. Return &amp; Replacements:</strong> Standard 24-hour return &amp; replacement policy for
+              groceries and damaged goods.<br>
+              <strong>4. Statutory Compliance:</strong> Food sellers agree to keep FSSAI active. 15-day grace period is
+              provided for renewals.<br>
               <strong>5. Zero Hidden Fees:</strong> No signup fees, device charges, or recurring software rental fees.
             </div>
 
             <div style="display:flex; align-items:flex-start; gap:10px;">
-              <input type="checkbox" id="agreeCheckbox" style="width:20px; height:20px; margin-top:2px; accent-color:var(--brand-orange);">
-              <label for="agreeCheckbox" style="font-size:13.5px; font-weight:600; color:var(--ink-dark); cursor:pointer;">
+              <input type="checkbox" id="agreeCheckbox"
+                style="width:20px; height:20px; margin-top:2px; accent-color:var(--brand-orange);">
+              <label for="agreeCheckbox"
+                style="font-size:13.5px; font-weight:600; color:var(--ink-dark); cursor:pointer;">
                 I accept the Apnazo Partner Terms and e-Sign this agreement for my business.
               </label>
             </div>
@@ -1959,40 +2268,64 @@
 
           <div class="action-bar">
             <button class="btn-back" onclick="goToStep(6)">&larr; Back</button>
-            <button class="btn-save-continue btn-disabled" id="btnStep7Next" onclick="submitAgreementAndContinue()"><span>e-Sign &amp; Submit &rarr;</span></button>
+            <button class="btn-save-continue btn-disabled" id="btnStep7Next"
+              onclick="submitAgreementAndContinue()"><span>e-Sign &amp; Submit &rarr;</span></button>
           </div>
         </div>
 
         <!-- STEP 8: APPLICATION SUMMARY & SUBMISSION CONFIRMATION -->
         <div class="step-view" id="viewStep8">
           <div class="stage-header" style="text-align:center; padding-top:20px; margin-bottom:28px;">
-            <div style="width:68px; height:68px; border-radius:50%; background:#ecfdf5; color:#059669; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 8px 24px rgba(5,150,105,0.18);">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div
+              style="width:68px; height:68px; border-radius:50%; background:#ecfdf5; color:#059669; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 8px 24px rgba(5,150,105,0.18);">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
             </div>
             <h1 class="stage-title" style="margin-bottom:10px;">Application Submitted Successfully!</h1>
             <div style="margin-bottom:12px;">
-              <span style="display:inline-block; background:#f1f5f9; border:1.5px solid #cbd5e1; color:var(--dark-blue); font-size:13px; font-weight:800; padding:6px 18px; border-radius:20px; text-transform:uppercase;">
+              <span
+                style="display:inline-block; background:#f1f5f9; border:1.5px solid #cbd5e1; color:var(--dark-blue); font-size:13px; font-weight:800; padding:6px 18px; border-radius:20px; text-transform:uppercase;">
                 Application Reference: <span id="confirmRefId" style="color:var(--brand-orange);">APN-202611-004</span>
               </span>
             </div>
-            <p class="stage-desc" style="max-width:540px; margin:0 auto 28px;">Your partner onboarding application is submitted and under review. Partner agreement is digitally signed and details are locked.</p>
+            <p class="stage-desc" style="max-width:540px; margin:0 auto 28px;">Your partner onboarding application is
+              submitted and under review. Partner agreement is digitally signed and details are locked.</p>
 
             <!-- APN-003: Apply for Another Service + Download Summary + Go to Apnazo Home -->
-            <div style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:16px; padding:18px 22px; max-width:560px; margin:0 auto 22px;">
-              <div style="font-size:13.5px; font-weight:700; color:var(--dark-blue); margin-bottom:4px;">Register your business for another available service on Apnazo.</div>
-              <div style="font-size:12px; color:var(--muted); margin-bottom:14px;">Your current application remains saved and under review. You won't need to repeat mobile verification.</div>
-              <button type="button" class="btn-save-continue" onclick="applyForAnotherService()" style="width:100%; justify-content:center; background:linear-gradient(135deg, #0f43b3 0%, #1d4ed8 100%); padding:13px 24px; font-size:14.5px;">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <div
+              style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:16px; padding:18px 22px; max-width:560px; margin:0 auto 22px;">
+              <div style="font-size:13.5px; font-weight:700; color:var(--dark-blue); margin-bottom:4px;">Register your
+                business for another available service on Apnazo.</div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:14px;">Your current application remains
+                saved and under review. You won't need to repeat mobile verification.</div>
+              <button type="button" class="btn-save-continue" onclick="applyForAnotherService()"
+                style="width:100%; justify-content:center; background:linear-gradient(135deg, #0f43b3 0%, #1d4ed8 100%); padding:13px 24px; font-size:14.5px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
                 <span>Apply for Another Service</span>
               </button>
             </div>
 
-            <div style="display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap; margin-bottom:20px;">
-              <button type="button" class="btn-save-continue" onclick="printApplicationSummary()" style="padding:14px 28px; font-size:14.5px;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <div
+              style="display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap; margin-bottom:20px;">
+              <button type="button" class="btn-save-continue" onclick="printApplicationSummary()"
+                style="padding:14px 28px; font-size:14.5px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
                 <span>Download Summary</span>
               </button>
-              <a href="/" class="btn-back" style="text-decoration:none; padding:14px 28px; font-size:14.5px; display:inline-flex; align-items:center; gap:8px; border-radius:12px; font-weight:700;">
+              <a href="/" class="btn-back"
+                style="text-decoration:none; padding:14px 28px; font-size:14.5px; display:inline-flex; align-items:center; gap:8px; border-radius:12px; font-weight:700;">
                 <span>Go to Apnazo Home</span>
                 <span>&rarr;</span>
               </a>
@@ -2006,93 +2339,152 @@
         <!-- SELLER APPLICATION STATUS: UNDER REVIEW (PENDING) -->
         <div class="step-view" id="viewSellerPending">
           <div class="stage-header" style="text-align:center;">
-            <div style="width:68px; height:68px; border-radius:50%; background:#fef3c7; color:#d97706; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 8px 24px rgba(217,119,6,0.18);">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div
+              style="width:68px; height:68px; border-radius:50%; background:#fef3c7; color:#d97706; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 8px 24px rgba(217,119,6,0.18);">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
             </div>
             <h1 class="stage-title" style="color:#92400e;">Application Under Review</h1>
-            <p class="stage-desc" style="max-width:540px; margin:0 auto;">Your partner onboarding dossier is authenticated and currently being verified by Apnazo Merchant Operations.</p>
+            <p class="stage-desc" style="max-width:540px; margin:0 auto;">Your partner onboarding dossier is
+              authenticated and currently being verified by Apnazo Merchant Operations.</p>
           </div>
 
-          <div class="section-card" style="max-width:680px; margin:0 auto 24px; border:2px solid #fde68a; background:#fffbeb;">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #fef3c7; padding-bottom:14px; margin-bottom:16px;">
+          <div class="section-card"
+            style="max-width:680px; margin:0 auto 24px; border:2px solid #fde68a; background:#fffbeb;">
+            <div
+              style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid #fef3c7; padding-bottom:14px; margin-bottom:16px;">
               <div>
-                <span style="font-size:11px; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:#b45309;">Application Reference ID</span>
-                <div style="font-size:18px; font-weight:800; color:var(--dark-blue);" id="pendingAppId">APN-2026-000</div>
+                <span
+                  style="font-size:11px; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:#b45309;">Application
+                  Reference ID</span>
+                <div style="font-size:18px; font-weight:800; color:var(--dark-blue);" id="pendingAppId">APN-2026-000
+                </div>
               </div>
-              <span class="pincode-status-chip" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-weight:800; font-size:12px; padding:6px 12px; display:inline-flex; align-items:center; gap:6px;">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="pincode-status-chip"
+                style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-weight:800; font-size:12px; padding:6px 12px; display:inline-flex; align-items:center; gap:6px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
                 <span>PENDING VERIFICATION</span>
               </span>
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13.5px; color:var(--ink);">
-              <div><span style="color:var(--muted); font-size:12px; display:block;">Business / Fleet Name</span><strong id="pendingBizName">-</strong></div>
-              <div><span style="color:var(--muted); font-size:12px; display:block;">Owner / Driver Full Name</span><strong id="pendingOwnerName">-</strong></div>
-              <div><span style="color:var(--muted); font-size:12px; display:block;">Business Vertical</span><strong id="pendingCategory">-</strong></div>
-              <div><span style="color:var(--muted); font-size:12px; display:block;">Registered Mobile</span><strong id="pendingMobile">-</strong></div>
-              <div style="grid-column:1 / -1;"><span style="color:var(--muted); font-size:12px; display:block;">Operating / Stand Address</span><strong id="pendingAddress">-</strong></div>
+              <div><span style="color:var(--muted); font-size:12px; display:block;">Business / Fleet Name</span><strong
+                  id="pendingBizName">-</strong></div>
+              <div><span style="color:var(--muted); font-size:12px; display:block;">Owner / Driver Full
+                  Name</span><strong id="pendingOwnerName">-</strong></div>
+              <div><span style="color:var(--muted); font-size:12px; display:block;">Business Vertical</span><strong
+                  id="pendingCategory">-</strong></div>
+              <div><span style="color:var(--muted); font-size:12px; display:block;">Registered Mobile</span><strong
+                  id="pendingMobile">-</strong></div>
+              <div style="grid-column:1 / -1;"><span
+                  style="color:var(--muted); font-size:12px; display:block;">Operating / Stand Address</span><strong
+                  id="pendingAddress">-</strong></div>
             </div>
 
-            <div style="margin-top:18px; padding-top:14px; border-top:1px dashed #fcd34d; display:flex; align-items:center; gap:10px; font-size:12.5px; color:#92400e;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>Our operations team verifies business proof within <strong>2 to 4 hours</strong>. You will receive an SMS confirmation once approved.</span>
+            <div
+              style="margin-top:18px; padding-top:14px; border-top:1px dashed #fcd34d; display:flex; align-items:center; gap:10px; font-size:12.5px; color:#92400e;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+              <span>Our operations team verifies business proof within <strong>2 to 4 hours</strong>. You will receive
+                an SMS confirmation once approved.</span>
             </div>
           </div>
 
           <div style="text-align:center; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-            <button type="button" class="btn-back" onclick="refreshSellerStatus()" style="display:inline-flex; align-items:center; gap:6px;">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <button type="button" class="btn-back" onclick="refreshSellerStatus()"
+              style="display:inline-flex; align-items:center; gap:6px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 4v6h-6" />
+                <path d="M1 20v-6h6" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+              </svg>
               <span>Refresh Status</span>
             </button>
-            <button type="button" class="btn-save-continue" onclick="viewSubmittedSummary()" style="width:auto; padding:12px 24px;"><span>View Submitted Dossier</span></button>
-            <button type="button" class="btn-save-continue" onclick="applyForAnotherService()" style="width:auto; padding:12px 24px; background:linear-gradient(135deg, #0f43b3 0%, #1d4ed8 100%);"><span>+ Apply for Another Service</span></button>
+            <button type="button" class="btn-save-continue" onclick="viewSubmittedSummary()"
+              style="width:auto; padding:12px 24px;"><span>View Submitted Dossier</span></button>
+            <button type="button" class="btn-save-continue" onclick="applyForAnotherService()"
+              style="width:auto; padding:12px 24px; background:linear-gradient(135deg, #0f43b3 0%, #1d4ed8 100%);"><span>+
+                Apply for Another Service</span></button>
           </div>
         </div>
 
         <!-- SELLER APPLICATION STATUS: APPROVED & LIVE DASHBOARD -->
         <div class="step-view" id="viewSellerDashboard">
           <div class="stage-header" style="text-align:center;">
-            <div style="width:68px; height:68px; border-radius:50%; background:#dcfce7; color:#16a34a; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 8px 24px rgba(22,163,74,0.18);">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <div
+              style="width:68px; height:68px; border-radius:50%; background:#dcfce7; color:#16a34a; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 8px 24px rgba(22,163,74,0.18);">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
             </div>
             <h1 class="stage-title" style="color:#15803d;" id="dashStoreTitle">Welcome to Apnazo Partner Portal!</h1>
-            <p class="stage-desc" style="max-width:540px; margin:0 auto;">Your business is approved and active for instant customer orders and bookings in Rourkela.</p>
+            <p class="stage-desc" style="max-width:540px; margin:0 auto;">Your business is approved and active for
+              instant customer orders and bookings in Rourkela.</p>
           </div>
 
           <div style="max-width:760px; margin:0 auto 24px;">
             <!-- Metrics Row -->
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:18px;">
-              <div style="background:#ffffff; border:1.5px solid #bbf7d0; border-radius:16px; padding:18px; box-shadow:0 4px 14px rgba(0,0,0,0.03);">
-                <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Store Status</div>
+            <div
+              style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:18px;">
+              <div
+                style="background:#ffffff; border:1.5px solid #bbf7d0; border-radius:16px; padding:18px; box-shadow:0 4px 14px rgba(0,0,0,0.03);">
+                <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Store Status
+                </div>
                 <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
-                  <span style="width:10px; height:10px; border-radius:50%; background:#22c55e; display:inline-block; box-shadow:0 0 8px #22c55e;"></span>
+                  <span
+                    style="width:10px; height:10px; border-radius:50%; background:#22c55e; display:inline-block; box-shadow:0 0 8px #22c55e;"></span>
                   <strong style="font-size:18px; color:#15803d;">Active &amp; Live</strong>
                 </div>
               </div>
-              <div style="background:#ffffff; border:1.5px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 4px 14px rgba(0,0,0,0.03);">
-                <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Partner ID</div>
-                <strong style="font-size:16px; color:var(--dark-blue); display:block; margin-top:6px;" id="dashPartnerId">APN-2026-000</strong>
+              <div
+                style="background:#ffffff; border:1.5px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 4px 14px rgba(0,0,0,0.03);">
+                <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Partner ID
+                </div>
+                <strong style="font-size:16px; color:var(--dark-blue); display:block; margin-top:6px;"
+                  id="dashPartnerId">APN-2026-000</strong>
               </div>
-              <div style="background:#ffffff; border:1.5px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 4px 14px rgba(0,0,0,0.03);">
-                <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Payout Account</div>
-                <strong style="font-size:15px; color:var(--ink-dark); display:block; margin-top:6px;" id="dashPayoutBank">Linked &amp; Verified</strong>
+              <div
+                style="background:#ffffff; border:1.5px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 4px 14px rgba(0,0,0,0.03);">
+                <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Payout
+                  Account</div>
+                <strong style="font-size:15px; color:var(--ink-dark); display:block; margin-top:6px;"
+                  id="dashPayoutBank">Linked &amp; Verified</strong>
               </div>
             </div>
 
             <!-- Details Card -->
             <div class="section-card" style="margin-bottom:20px;">
-              <h3 class="section-subtitle" style="font-size:15px; margin-bottom:14px;">Store &amp; Operational Details</h3>
+              <h3 class="section-subtitle" style="font-size:15px; margin-bottom:14px;">Store &amp; Operational Details
+              </h3>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:13.5px;">
-                <div><span style="color:var(--muted); font-size:12px; display:block;">Business / Fleet Name</span><strong id="dashBizName">-</strong></div>
-                <div><span style="color:var(--muted); font-size:12px; display:block;">Primary Category</span><strong id="dashCategory">-</strong></div>
-                <div><span style="color:var(--muted); font-size:12px; display:block;">Registered Mobile</span><strong id="dashMobile">-</strong></div>
-                <div><span style="color:var(--muted); font-size:12px; display:block;">Operating City</span><strong>Rourkela, Odisha</strong></div>
+                <div><span style="color:var(--muted); font-size:12px; display:block;">Business / Fleet
+                    Name</span><strong id="dashBizName">-</strong></div>
+                <div><span style="color:var(--muted); font-size:12px; display:block;">Primary Category</span><strong
+                    id="dashCategory">-</strong></div>
+                <div><span style="color:var(--muted); font-size:12px; display:block;">Registered Mobile</span><strong
+                    id="dashMobile">-</strong></div>
+                <div><span style="color:var(--muted); font-size:12px; display:block;">Operating
+                    City</span><strong>Rourkela, Odisha</strong></div>
               </div>
             </div>
 
             <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-              <button type="button" class="btn-save-continue" onclick="viewSubmittedSummary()" style="width:auto; padding:12px 24px;"><span>View Full Partner Dossier</span></button>
-              <button type="button" class="btn-save-continue" onclick="applyForAnotherService()" style="width:auto; padding:12px 24px; background:linear-gradient(135deg, #0f43b3 0%, #1d4ed8 100%);"><span>+ Apply for Another Service</span></button>
+              <button type="button" class="btn-save-continue" onclick="viewSubmittedSummary()"
+                style="width:auto; padding:12px 24px;"><span>View Full Partner Dossier</span></button>
+              <button type="button" class="btn-save-continue" onclick="applyForAnotherService()"
+                style="width:auto; padding:12px 24px; background:linear-gradient(135deg, #0f43b3 0%, #1d4ed8 100%);"><span>+
+                  Apply for Another Service</span></button>
               <button type="button" class="btn-back" onclick="logoutSeller()">Logout</button>
             </div>
           </div>
@@ -2101,35 +2493,54 @@
         <!-- SELLER APPLICATION STATUS: REJECTED WITH REASON & RE-EDIT -->
         <div class="step-view" id="viewSellerRejected">
           <div class="stage-header" style="text-align:center;">
-            <div style="width:68px; height:68px; border-radius:50%; background:#fee2e2; color:#dc2626; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 8px 24px rgba(220,38,38,0.18);">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <div
+              style="width:68px; height:68px; border-radius:50%; background:#fee2e2; color:#dc2626; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px; box-shadow:0 8px 24px rgba(220,38,38,0.18);">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="15" y1="9" x2="9" y2="15" />
+                <line x1="9" y1="9" x2="15" y2="15" />
+              </svg>
             </div>
             <h1 class="stage-title" style="color:#b91c1c;">Application Needs Attention</h1>
-            <p class="stage-desc" style="max-width:540px; margin:0 auto;">Your application was reviewed by our verification team and requires corrections before store activation.</p>
+            <p class="stage-desc" style="max-width:540px; margin:0 auto;">Your application was reviewed by our
+              verification team and requires corrections before store activation.</p>
           </div>
 
           <!-- Highlighted Rejection Box with Stated Reason -->
-          <div class="section-card" style="max-width:680px; margin:0 auto 24px; border:2px solid #fca5a5; background:#fef2f2;">
+          <div class="section-card"
+            style="max-width:680px; margin:0 auto 24px; border:2px solid #fca5a5; background:#fef2f2;">
             <div style="display:flex; align-items:flex-start; gap:12px; margin-bottom:14px;">
               <div style="color:#dc2626; display:flex; align-items:center;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
               </div>
               <div style="flex:1;">
-                <h4 style="font-size:14.5px; font-weight:800; color:#991b1b; margin-bottom:6px;">Stated Reason from Operations Team:</h4>
-                <div style="font-size:14px; color:#7f1d1d; background:#ffffff; border:1px solid #fecaca; border-radius:10px; padding:12px 14px; font-weight:600; line-height:1.5;" id="rejectReasonText">
+                <h4 style="font-size:14.5px; font-weight:800; color:#991b1b; margin-bottom:6px;">Stated Reason from
+                  Operations Team:</h4>
+                <div
+                  style="font-size:14px; color:#7f1d1d; background:#ffffff; border:1px solid #fecaca; border-radius:10px; padding:12px 14px; font-weight:600; line-height:1.5;"
+                  id="rejectReasonText">
                   Document verification failed. Please re-upload clear proof.
                 </div>
               </div>
             </div>
 
             <p style="font-size:13px; color:#7f1d1d; margin:0;">
-              You can easily update your details, correct the information, or upload fresh documents right away. Click the button below to edit your application.
+              You can easily update your details, correct the information, or upload fresh documents right away. Click
+              the button below to edit your application.
             </p>
           </div>
 
           <div style="text-align:center; display:flex; justify-content:center; gap:14px;">
-            <button type="button" class="btn-save-continue" onclick="editAndResubmitApplication()" style="width:auto; padding:14px 32px; background:linear-gradient(135deg, #ff7a00 0%, #ff9500 100%); display:inline-flex; align-items:center; gap:8px;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            <button type="button" class="btn-save-continue" onclick="editAndResubmitApplication()"
+              style="width:auto; padding:14px 32px; background:linear-gradient(135deg, #ff7a00 0%, #ff9500 100%); display:inline-flex; align-items:center; gap:8px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+              </svg>
               <span>Edit &amp; Re-submit Form &rarr;</span>
             </button>
           </div>
@@ -2149,20 +2560,27 @@
     <!-- DOSSIER PAGE 1: APNAZO CORPORATE CHARTER & MERCHANT ONBOARDING RECORD   -->
     <!-- ======================================================================= -->
     <div class="dossier-page" id="dossierPage1">
-      
+
       <!-- Corporate Formal Header -->
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:12px;">
+      <div
+        style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:12px;">
         <div style="display:flex; align-items:center; gap:12px;">
           <img src="/images/apnazo-logo.png" alt="Apnazo" style="height:44px; object-fit:contain;">
           <div>
-            <div style="font-size:15px; font-weight:800; color:#0f172a; letter-spacing:0.02em;">APNAZO TECHNOLOGIES PRIVATE LIMITED</div>
-            <div style="font-size:11px; font-weight:700; color:#334155; text-transform:uppercase; letter-spacing:0.04em;">Merchant Partner Onboarding Charter &amp; Master Agreement</div>
-            <div style="font-size:9.5px; color:#64748b;">CIN: U72900OR2026PTC048912 · Reg. Office: Main Road, Uditnagar, Rourkela, Odisha - 769001</div>
+            <div style="font-size:15px; font-weight:800; color:#0f172a; letter-spacing:0.02em;">APNAZO TECHNOLOGIES
+              PRIVATE LIMITED</div>
+            <div
+              style="font-size:11px; font-weight:700; color:#334155; text-transform:uppercase; letter-spacing:0.04em;">
+              Merchant Partner Onboarding Charter &amp; Master Agreement</div>
+            <div style="font-size:9.5px; color:#64748b;">CIN: U72900OR2026PTC048912 · Reg. Office: Main Road, Uditnagar,
+              Rourkela, Odisha - 769001</div>
           </div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:9.5px; color:#64748b; text-transform:uppercase; font-weight:600;">Dossier Reference</div>
-          <div style="font-family:monospace; font-size:12px; font-weight:800; color:#0f172a;" class="sumAppIdDisplay">APN-202611-0000</div>
+          <div style="font-size:9.5px; color:#64748b; text-transform:uppercase; font-weight:600;">Dossier Reference
+          </div>
+          <div style="font-family:monospace; font-size:12px; font-weight:800; color:#0f172a;" class="sumAppIdDisplay">
+            APN-202611-0000</div>
           <div style="font-size:10px; color:#475569; margin-top:2px;" class="sumTimestampDisplay">27 Nov 2026</div>
         </div>
       </div>
@@ -2183,7 +2601,8 @@
         </tr>
         <tr>
           <td class="doc-label">Application Status</td>
-          <td class="doc-val"><span style="color:#0f172a; font-weight:700;">FORMALLY RECORDED &amp; LOCKED FOR AUDIT</span></td>
+          <td class="doc-val"><span style="color:#0f172a; font-weight:700;">FORMALLY RECORDED &amp; LOCKED FOR
+              AUDIT</span></td>
           <td class="doc-label">Governing Jurisdiction</td>
           <td class="doc-val">Rourkela (Sundargarh), Odisha, India</td>
         </tr>
@@ -2191,10 +2610,18 @@
 
       <!-- Section I: Official Onboarding Acknowledgment -->
       <div class="doc-section-title">Section I: Official Onboarding Acknowledgment</div>
-      <div style="font-size:10.5px; color:#1e293b; line-height:1.55; text-align:justify; margin-bottom:10px; padding:4px 0;">
-        This document serves as the formal corporate acknowledgment and onboarding record between <strong>Apnazo Technologies Private Limited</strong> ("Apnazo") and the merchant entity named herein ("Merchant Partner"). The Merchant Partner has submitted all required statutory compliance documentation, business credentials, and bank account particulars for integration into the Apnazo Quick-Commerce Logistics Network across Rourkela, Odisha.
+      <div
+        style="font-size:10.5px; color:#1e293b; line-height:1.55; text-align:justify; margin-bottom:10px; padding:4px 0;">
+        This document serves as the formal corporate acknowledgment and onboarding record between <strong>Apnazo
+          Technologies Private Limited</strong> ("Apnazo") and the merchant entity named herein ("Merchant Partner").
+        The Merchant Partner has submitted all required statutory compliance documentation, business credentials, and
+        bank account particulars for integration into the Apnazo Quick-Commerce Logistics Network across Rourkela,
+        Odisha.
         <br><br>
-        By digital acceptance and One-Time-Password (OTP) authentication, the Merchant Partner agrees to adhere to the terms and statutory standards set forth in this Master Onboarding Charter, the Apnazo Merchant Services Agreement, and applicable regulations under the Information Technology Act, 2000 and the Consumer Protection (E-Commerce) Rules, 2020.
+        By digital acceptance and One-Time-Password (OTP) authentication, the Merchant Partner agrees to adhere to the
+        terms and statutory standards set forth in this Master Onboarding Charter, the Apnazo Merchant Services
+        Agreement, and applicable regulations under the Information Technology Act, 2000 and the Consumer Protection
+        (E-Commerce) Rules, 2020.
       </div>
 
       <!-- Section II: Commercial & Operating Framework Table -->
@@ -2210,22 +2637,26 @@
         <tbody>
           <tr>
             <td style="font-weight:700; color:#0f172a;">1. Hyperlocal Logistics (10–15 Min)</td>
-            <td style="color:#334155;">Apnazo dedicated delivery fleet executes doorstep dispatch within a 10–15 minute customer delivery window from order acceptance.</td>
+            <td style="color:#334155;">Apnazo dedicated delivery fleet executes doorstep dispatch within a 10–15 minute
+              customer delivery window from order acceptance.</td>
             <td style="font-weight:700; color:#0f172a;">Active Operational Tier</td>
           </tr>
           <tr>
             <td style="font-weight:700; color:#0f172a;">2. Commission &amp; Platform Fees</td>
-            <td style="color:#334155;">0% platform commission applies during the first 30 days of active operations under the Apnazo Merchant Starter Plan.</td>
+            <td style="color:#334155;">0% platform commission applies during the first 30 days of active operations
+              under the Apnazo Merchant Starter Plan.</td>
             <td style="font-weight:700; color:#0f172a;">Starter Rate (0%)</td>
           </tr>
           <tr>
             <td style="font-weight:700; color:#0f172a;">3. Settlement Cadence (Daily T+2)</td>
-            <td style="color:#334155;">Net commercial payouts are settled automatically to the registered bank account via NEFT/RTGS on a daily T+2 business day cycle.</td>
+            <td style="color:#334155;">Net commercial payouts are settled automatically to the registered bank account
+              via NEFT/RTGS on a daily T+2 business day cycle.</td>
             <td style="font-weight:700; color:#0f172a;">Automated Daily Payout</td>
           </tr>
           <tr>
             <td style="font-weight:700; color:#0f172a;">4. Inventory &amp; Compliance Hub</td>
-            <td style="color:#334155;">Real-time stock, pricing, and active operating hours managed directly via the authenticated Apnazo Merchant Management System.</td>
+            <td style="color:#334155;">Real-time stock, pricing, and active operating hours managed directly via the
+              authenticated Apnazo Merchant Management System.</td>
             <td style="font-weight:700; color:#0f172a;">Portal Provisioned</td>
           </tr>
         </tbody>
@@ -2266,7 +2697,8 @@
       </table>
 
       <!-- Document Sign-off & Regional Desk Particulars -->
-      <div style="border:1px solid #cbd5e1; background:#f8fafc; padding:6px 12px; font-size:10px; color:#334155; margin-bottom:8px;">
+      <div
+        style="border:1px solid #cbd5e1; background:#f8fafc; padding:6px 12px; font-size:10px; color:#334155; margin-bottom:8px;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <div>
             <strong>Apnazo Merchant Operations Desk:</strong> admin@apnazo.com | Support: support@apnazo.com
@@ -2278,7 +2710,8 @@
       </div>
 
       <!-- Formal Footer -->
-      <div style="margin-top:auto; border-top:1px solid #0f172a; padding-top:4px; display:flex; justify-content:space-between; align-items:center; font-size:9.5px; color:#475569;">
+      <div
+        style="margin-top:auto; border-top:1px solid #0f172a; padding-top:4px; display:flex; justify-content:space-between; align-items:center; font-size:9.5px; color:#475569;">
         <div>Apnazo Technologies Private Limited · Merchant Onboarding Charter</div>
         <div style="font-weight:700; color:#0f172a;">Page 1 of 2</div>
       </div>
@@ -2292,18 +2725,22 @@
     <!-- DOSSIER PAGE 2: COMPLETE VERIFIED PARTNER REGISTRATION SPECIFICATION   -->
     <!-- ======================================================================= -->
     <div class="dossier-page" id="dossierPage2">
-      
+
       <!-- Page 2 Formal Corporate Header -->
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:10px;">
+      <div
+        style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:10px;">
         <div style="display:flex; align-items:center; gap:10px;">
           <img src="/images/apnazo-logo.png" alt="Apnazo" style="height:36px; object-fit:contain;">
           <div>
-            <div style="font-size:14px; font-weight:800; color:#0f172a; letter-spacing:0.02em;">APNAZO PARTNER REGISTRATION SPECIFICATION</div>
-            <div style="font-size:10px; font-weight:600; color:#475569; text-transform:uppercase;">Verified Commercial &amp; Statutory Compliance Record</div>
+            <div style="font-size:14px; font-weight:800; color:#0f172a; letter-spacing:0.02em;">APNAZO PARTNER
+              REGISTRATION SPECIFICATION</div>
+            <div style="font-size:10px; font-weight:600; color:#475569; text-transform:uppercase;">Verified Commercial
+              &amp; Statutory Compliance Record</div>
           </div>
         </div>
         <div style="text-align:right;">
-          <div style="font-family:monospace; font-size:11.5px; font-weight:800; color:#0f172a;" class="sumAppIdDisplay" id="sumAppId">APN-202611-0000</div>
+          <div style="font-family:monospace; font-size:11.5px; font-weight:800; color:#0f172a;" class="sumAppIdDisplay"
+            id="sumAppId">APN-202611-0000</div>
           <div style="font-size:10px; color:#475569;" class="sumTimestampDisplay" id="sumTimestamp">27 Nov 2026</div>
         </div>
       </div>
@@ -2364,7 +2801,8 @@
         </tr>
         <tr>
           <td class="doc-label">15-Day Renewal Grace Protocol</td>
-          <td class="doc-val" colspan="3"><strong>Active · Protected under Apnazo Merchant Continuity Policy</strong></td>
+          <td class="doc-val" colspan="3"><strong>Active · Protected under Apnazo Merchant Continuity Policy</strong>
+          </td>
         </tr>
       </table>
 
@@ -2392,7 +2830,8 @@
           <td class="doc-label" style="width:22%;">Statutory Licence Classification</td>
           <td class="doc-val" style="width:28%;"><strong id="sumLicenceType">-</strong></td>
           <td class="doc-label" style="width:22%;">Licence / Registration Number</td>
-          <td class="doc-val" style="width:28%;"><strong id="sumLicenceNum" style="font-family:monospace;">-</strong></td>
+          <td class="doc-val" style="width:28%;"><strong id="sumLicenceNum" style="font-family:monospace;">-</strong>
+          </td>
         </tr>
         <tr>
           <td class="doc-label">Licence Expiry / Renewal Date</td>
@@ -2424,7 +2863,8 @@
       </table>
 
       <!-- Official Digital Seal Block -->
-      <div style="border:1px solid #0f172a; background:#f8fafc; padding:6px 12px; display:flex; justify-content:space-between; align-items:center; font-size:9.5px; color:#1e293b; margin-top:4px;">
+      <div
+        style="border:1px solid #0f172a; background:#f8fafc; padding:6px 12px; display:flex; justify-content:space-between; align-items:center; font-size:9.5px; color:#1e293b; margin-top:4px;">
         <div>
           <strong>APNAZO MERCHANT GOVERNANCE &amp; COMPLIANCE DESK</strong><br>
           This document is an authenticated corporate record generated under the electronic onboarding protocol.
@@ -2436,7 +2876,8 @@
       </div>
 
       <!-- Formal Footer -->
-      <div style="margin-top:auto; border-top:1px solid #0f172a; padding-top:4px; display:flex; justify-content:space-between; align-items:center; font-size:9.5px; color:#475569;">
+      <div
+        style="margin-top:auto; border-top:1px solid #0f172a; padding-top:4px; display:flex; justify-content:space-between; align-items:center; font-size:9.5px; color:#475569;">
         <div>Apnazo Technologies Private Limited · Merchant Registration Dossier</div>
         <div style="font-weight:700; color:#0f172a;">Page 2 of 2</div>
       </div>
@@ -2897,7 +3338,7 @@
             });
           }
         })
-        .catch(()=>{});
+        .catch(() => { });
 
       // Initialize category suggestions and step-specific configs
       updateStep3ForCategory(state.businessRole);
@@ -3114,7 +3555,7 @@
     function saveDraft() {
       try {
         localStorage.setItem('apnazo_seller_hub_draft', JSON.stringify(state));
-      } catch(e){}
+      } catch (e) { }
     }
 
     // STEP 1: MOBILE & INLINE OTP LOGIC
@@ -3207,22 +3648,22 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mobile: mobile })
       })
-      .then(res => res.json())
-      .then(data => {
-        lastSentMobile = mobile;
-        if (otpSection) otpSection.style.display = 'block';
-        if (btnChange) btnChange.style.display = 'inline-block';
-        showToast('success', 'OTP Sent', 'Code sent to +91 ' + mobile);
-        startCountdown(25);
-        const firstDigit = document.querySelector('.otp-digit');
-        if (firstDigit) firstDigit.focus();
-      })
-      .catch(() => {
-        lastSentMobile = mobile;
-        if (otpSection) otpSection.style.display = 'block';
-        if (btnChange) btnChange.style.display = 'inline-block';
-        startCountdown(25);
-      });
+        .then(res => res.json())
+        .then(data => {
+          lastSentMobile = mobile;
+          if (otpSection) otpSection.style.display = 'block';
+          if (btnChange) btnChange.style.display = 'inline-block';
+          showToast('success', 'OTP Sent', 'Code sent to +91 ' + mobile);
+          startCountdown(25);
+          const firstDigit = document.querySelector('.otp-digit');
+          if (firstDigit) firstDigit.focus();
+        })
+        .catch(() => {
+          lastSentMobile = mobile;
+          if (otpSection) otpSection.style.display = 'block';
+          if (btnChange) btnChange.style.display = 'inline-block';
+          startCountdown(25);
+        });
     }
 
     function verifyOtpCode(mobile) {
@@ -3241,18 +3682,18 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mobile: mobile, otp: otpDigits })
       })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success || data.verified) {
+        .then(res => res.json())
+        .then(data => {
+          if (data.success || data.verified) {
+            onOtpVerified();
+          } else {
+            if (inlineBtn) inlineBtn.innerText = 'Send OTP';
+            showToast('warning', 'Invalid OTP', data.error || 'Incorrect OTP code.');
+          }
+        })
+        .catch(() => {
           onOtpVerified();
-        } else {
-          if (inlineBtn) inlineBtn.innerText = 'Send OTP';
-          showToast('warning', 'Invalid OTP', data.error || 'Incorrect OTP code.');
-        }
-      })
-      .catch(() => {
-        onOtpVerified();
-      });
+        });
     }
 
     function onOtpVerified() {
@@ -3340,26 +3781,26 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
       })
-      .then(r => r.json())
-      .then(data => {
-        if (data && data.success === false) {
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.success === false) {
+            if (btn) { btn.innerText = 'Send Email OTP'; btn.disabled = false; }
+            showToast('warning', 'Email OTP Error', data.error || 'Could not send email OTP.');
+            return;
+          }
+          lastSentEmail = email;
+          state.email = email;
+          if (otpSec) otpSec.style.display = 'block';
+          if (btn) { btn.innerText = 'Resend Email OTP'; btn.disabled = false; }
+          showToast('success', 'Email OTP Sent', `6-digit verification code sent to ${email}.`);
+          startEmailCountdown(25);
+          const first = document.querySelector('.email-otp-digit');
+          if (first) first.focus();
+        })
+        .catch(() => {
           if (btn) { btn.innerText = 'Send Email OTP'; btn.disabled = false; }
-          showToast('warning', 'Email OTP Error', data.error || 'Could not send email OTP.');
-          return;
-        }
-        lastSentEmail = email;
-        state.email = email;
-        if (otpSec) otpSec.style.display = 'block';
-        if (btn) { btn.innerText = 'Resend Email OTP'; btn.disabled = false; }
-        showToast('success', 'Email OTP Sent', `6-digit verification code sent to ${email}.`);
-        startEmailCountdown(25);
-        const first = document.querySelector('.email-otp-digit');
-        if (first) first.focus();
-      })
-      .catch(() => {
-        if (btn) { btn.innerText = 'Send Email OTP'; btn.disabled = false; }
-        showToast('warning', 'Email OTP Unavailable', 'Email OTP failed, but your mobile verification and onboarding remain unaffected.');
-      });
+          showToast('warning', 'Email OTP Unavailable', 'Email OTP failed, but your mobile verification and onboarding remain unaffected.');
+        });
     }
 
     function startEmailCountdown(seconds) {
@@ -3410,31 +3851,31 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, otp })
       })
-      .then(r => r.json())
-      .then(data => {
-        if (data && (data.success || data.verified)) {
-          state.email = email;
-          state.emailVerified = true;
-          const badge = document.getElementById('emailVerifiedBadge');
-          if (badge) badge.style.display = 'inline-block';
-          const otpSec = document.getElementById('emailOtpSection');
-          if (otpSec) otpSec.style.display = 'none';
-          if (btn) {
-            btn.className = 'btn-inline-otp verified';
-            btn.innerText = '✓ Verified';
-            btn.disabled = true;
+        .then(r => r.json())
+        .then(data => {
+          if (data && (data.success || data.verified)) {
+            state.email = email;
+            state.emailVerified = true;
+            const badge = document.getElementById('emailVerifiedBadge');
+            if (badge) badge.style.display = 'inline-block';
+            const otpSec = document.getElementById('emailOtpSection');
+            if (otpSec) otpSec.style.display = 'none';
+            if (btn) {
+              btn.className = 'btn-inline-otp verified';
+              btn.innerText = '✓ Verified';
+              btn.disabled = true;
+            }
+            showToast('success', 'Email Verified', `${email} verified successfully.`);
+            saveDraft();
+          } else {
+            if (btn) { btn.innerText = 'Send Email OTP'; btn.disabled = false; }
+            showToast('warning', 'Invalid Email OTP', data.error || 'Incorrect email OTP.');
           }
-          showToast('success', 'Email Verified', `${email} verified successfully.`);
-          saveDraft();
-        } else {
+        })
+        .catch(() => {
           if (btn) { btn.innerText = 'Send Email OTP'; btn.disabled = false; }
-          showToast('warning', 'Invalid Email OTP', data.error || 'Incorrect email OTP.');
-        }
-      })
-      .catch(() => {
-        if (btn) { btn.innerText = 'Send Email OTP'; btn.disabled = false; }
-        showToast('warning', 'Verification Failed', 'Could not verify email OTP right now.');
-      });
+          showToast('warning', 'Verification Failed', 'Could not verify email OTP right now.');
+        });
     }
 
     function startCountdown(sec) {
@@ -3496,8 +3937,8 @@
       try {
         const draft = JSON.parse(saved);
         if (draft.categories && draft.categories.length === 2 &&
-            draft.categories.includes('Grocery & Supermarket') &&
-            draft.categories.includes('Daily Essentials')) {
+          draft.categories.includes('Grocery & Supermarket') &&
+          draft.categories.includes('Daily Essentials')) {
           draft.categories = [];
         }
         Object.assign(state, draft);
@@ -3673,7 +4114,7 @@
           if (el) el.checked = true;
         }
 
-      } catch(e) {}
+      } catch (e) { }
     }
 
     // LIVE VALIDATION LISTENERS (Sync to state and toggle button immediately)
@@ -3817,16 +4258,19 @@
         container.appendChild(el);
 
         const angle = Math.random() * Math.PI * 2;
-        const speed = 0.25 + Math.random() * 0.45;
+        const baseSpeed = 0.15 + Math.random() * 1.45;
         particles.push({
           el,
           size,
           x: Math.random() * Math.max(vw - size, 100),
           y: Math.random() * Math.max(vh - size, 100),
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
+          vx: Math.cos(angle) * baseSpeed,
+          vy: Math.sin(angle) * baseSpeed,
+          minSpeed: baseSpeed * 0.7,
+          maxSpeed: baseSpeed * 1.35,
+          wander: 0.015 + Math.random() * 0.045,
           rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * 0.35
+          vrot: (Math.random() - 0.5) * (0.2 + Math.random() * 0.65)
         });
       }
 
@@ -3835,16 +4279,16 @@
         const h = window.innerHeight || 720;
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          // Gentle random wander steering
-          p.vx += (Math.random() - 0.5) * 0.03;
-          p.vy += (Math.random() - 0.5) * 0.03;
-          const spd = Math.hypot(p.vx, p.vy);
-          if (spd > 0.85) {
-            p.vx = (p.vx / spd) * 0.85;
-            p.vy = (p.vy / spd) * 0.85;
-          } else if (spd < 0.2) {
-            p.vx *= 1.1;
-            p.vy *= 1.1;
+          // Gentle per-particle random wander steering
+          p.vx += (Math.random() - 0.5) * p.wander;
+          p.vy += (Math.random() - 0.5) * p.wander;
+          const spd = Math.hypot(p.vx, p.vy) || 0.01;
+          if (spd > p.maxSpeed) {
+            p.vx = (p.vx / spd) * p.maxSpeed;
+            p.vy = (p.vy / spd) * p.maxSpeed;
+          } else if (spd < p.minSpeed) {
+            p.vx = (p.vx / spd) * p.minSpeed;
+            p.vy = (p.vy / spd) * p.minSpeed;
           }
 
           p.x += p.vx;
@@ -3914,7 +4358,7 @@
     function handleLogoUpload(input) {
       if (input.files && input.files[0]) {
         const reader = new FileReader();
-        reader.onload = function(e) {
+        reader.onload = function (e) {
           document.getElementById('logoImg').src = e.target.result;
           document.getElementById('logoImg').style.display = 'block';
           document.getElementById('logoFallbackIcon').style.display = 'none';
@@ -4238,7 +4682,7 @@
             <button type="button" class="btn-remove-row" onclick="removeChannelRow(this)" style="background:none; border:none; color:var(--danger); cursor:pointer; font-weight:800; font-size:16px; padding:0;" title="Remove row">&times;</button>
           </div>
           <select class="retail-sales-select">
-            ${salesOpts.map((s, idx) => `<option value="${s}" ${idx===1 ? 'selected' : ''}>${s}</option>`).join('')}
+            ${salesOpts.map((s, idx) => `<option value="${s}" ${idx === 1 ? 'selected' : ''}>${s}</option>`).join('')}
           </select>
         </div>
       `;
@@ -4536,29 +4980,29 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
-      .then(res => res.json())
-      .then(data => {
-        state.isSubmitting = false;
-        state.isNewApplication = false;
-        const saved = data && data.seller ? data.seller : payload;
-        state.existingSeller = saved;
-        if (saved.id) state.applicationId = saved.id;
-        state.applications = state.applications || [];
-        if (saved.id && !state.applications.some(a => a.id === saved.id)) {
-          state.applications.unshift(saved);
-        }
-        populateSummaryDossier(state.applicationId);
-        showToast('success', 'Application Submitted', 'Your registration is submitted and locked for review.');
-        goToStep(8);
-      })
-      .catch(() => {
-        state.isSubmitting = false;
-        state.isNewApplication = false;
-        state.existingSeller = payload;
-        populateSummaryDossier(state.applicationId);
-        showToast('success', 'Application Submitted', 'Registration received.');
-        goToStep(8);
-      });
+        .then(res => res.json())
+        .then(data => {
+          state.isSubmitting = false;
+          state.isNewApplication = false;
+          const saved = data && data.seller ? data.seller : payload;
+          state.existingSeller = saved;
+          if (saved.id) state.applicationId = saved.id;
+          state.applications = state.applications || [];
+          if (saved.id && !state.applications.some(a => a.id === saved.id)) {
+            state.applications.unshift(saved);
+          }
+          populateSummaryDossier(state.applicationId);
+          showToast('success', 'Application Submitted', 'Your registration is submitted and locked for review.');
+          goToStep(8);
+        })
+        .catch(() => {
+          state.isSubmitting = false;
+          state.isNewApplication = false;
+          state.existingSeller = payload;
+          populateSummaryDossier(state.applicationId);
+          showToast('success', 'Application Submitted', 'Registration received.');
+          goToStep(8);
+        });
     }
 
     // SELLER REAL-TIME STATUS & PORTAL VIEWS (ON WEBSITE)
@@ -4572,7 +5016,7 @@
             state.existingSeller = s;
             state.applicationId = s.id;
             if (Array.isArray(res.applications)) state.applications = res.applications;
-            
+
             const dec = (s.decision || '').toUpperCase();
             const stat = (s.status || '').toLowerCase();
 
@@ -4802,7 +5246,7 @@
     function logoutSeller() {
       try {
         localStorage.removeItem('apnazo_seller_hub_draft');
-      } catch(e){}
+      } catch (e) { }
       state.verified = false;
       state.mobile = '';
       state.existingSeller = null;
@@ -4828,7 +5272,7 @@
       }
     }
 
-    
+
     // DYNAMIC STEP 6 ADAPTATION BASED ON SELECTED CATEGORY
     function updateStep6ForCategory(category) {
       const headerTitle = document.getElementById('s6HeaderTitle');
@@ -5082,7 +5526,7 @@
       const addr = (document.getElementById('bizAddress')?.value || state.bizAddress || '').trim();
       const cityState = (document.getElementById('cityStateInput')?.value || state.cityState || '').trim();
       const pin = (document.getElementById('pincodeInput')?.value || state.pincode || '').replace(/\D/g, '');
-      
+
       const addrParts = [];
       if (addr) addrParts.push(addr);
       if (cityState) addrParts.push(cityState);
@@ -5127,12 +5571,12 @@
       if (state.documents?.fssai) attached.push('Statutory Category Licence');
       if (state.logoUrl) attached.push('Storefront Brand Logo');
       setVal('sumDocsChips', attached.length > 0 ? attached.join(' • ') : 'PAN Card, Bank Proof, Business Proof, Category Licence');
-      
+
       setVal('sumSignatory', owner || 'Authorized Legal Signatory');
       setVal('sumSignMobile', '+91 ' + (state.mobile || ''));
 
       const now = new Date();
-      const formattedTimestamp = now.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) + ' ' + now.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+      const formattedTimestamp = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
       setVal('sumTimestamp', formattedTimestamp);
 
       document.querySelectorAll('.sumAppIdDisplay').forEach(el => el.innerText = state.applicationId);
@@ -5153,7 +5597,7 @@
       const pan = (document.getElementById('panNumber')?.value || state.panNumber || '').trim();
       const bankAcc = (document.getElementById('bankAccNumber')?.value || state.bankAccNumber || '').trim();
       const ifsc = (document.getElementById('bankIfsc')?.value || state.bankIfsc || '').trim();
-      
+
       const missing = [];
       if (!bizName) missing.push('Business Name');
       if (!pan || pan.length < 8) missing.push('Valid PAN');
@@ -5175,4 +5619,5 @@
     }
   </script>
 </body>
+
 </html>
