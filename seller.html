@@ -3471,6 +3471,18 @@
       }
 
       state.completedSteps = state.completedSteps || [];
+
+      // Strict sequential gating: block moving forward if any prior step is incomplete or invalid
+      if (num > (state.step || 1)) {
+        for (let s = 1; s < num; s++) {
+          const done = state.completedSteps.includes(s) || (s === 1 && state.verified);
+          if (!done || !isStepValid(s)) {
+            showToast('warning', 'Complete Current Step', `Please complete all required fields in Step ${s} before proceeding.`);
+            return;
+          }
+        }
+      }
+
       state.step = num;
       // APN-004: Hide onboarding progress sidebar ONLY after successful completion (Step 8)
       setPostSubmissionLayout(num === 8);
@@ -3493,12 +3505,24 @@
           item.classList.add('completed');
         }
 
-        // Lock completed steps once submitted
+        // Lock completed steps once submitted, or future steps until prior steps are completed
+        let canReach = true;
+        for (let s = 1; s < i; s++) {
+          const sDone = state.completedSteps.includes(s) || (s === 1 && state.verified);
+          if (!sDone || !isStepValid(s)) {
+            canReach = false;
+            break;
+          }
+        }
         if ((state.submitted || state.agreementSigned) && !state.allowEdit && i < 8) {
           item.classList.add('locked-step');
           item.style.cursor = 'not-allowed';
           item.style.opacity = '0.75';
           item.title = 'Agreement signed. Details locked.';
+        } else if (!canReach && i > num) {
+          item.style.cursor = 'not-allowed';
+          item.style.opacity = '0.6';
+          item.title = 'Complete previous steps first.';
         } else {
           item.style.cursor = 'pointer';
           item.style.opacity = '1';
