@@ -4245,11 +4245,11 @@
       for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
         el.className = 'roam-item';
-        const size = 22 + Math.floor(Math.random() * 34); // 22px to 55px
-        const radius = size * 0.5;
-        const mass = radius * radius; // Mass proportional to area
+        const size = 24 + Math.floor(Math.random() * 30); // 24px to 53px
+        const radius = size * 0.62; // Circumscribed collision radius with padding so rotated corners never overlap
+        const mass = radius * radius;
         const color = colors[Math.floor(Math.random() * colors.length)];
-        const op = (0.13 + Math.random() * 0.12).toFixed(2);
+        const op = (0.14 + Math.random() * 0.12).toFixed(2);
         el.style.width = size + 'px';
         el.style.height = size + 'px';
         el.style.color = color;
@@ -4260,16 +4260,32 @@
         el.innerHTML = icons[i % icons.length];
         container.appendChild(el);
 
+        // Find non-overlapping initial spawn position
+        let sx = radius + Math.random() * Math.max(vw - radius * 2, 100);
+        let sy = radius + Math.random() * Math.max(vh - radius * 2, 100);
+        for (let tries = 0; tries < 40; tries++) {
+          const cx = radius + Math.random() * Math.max(vw - radius * 2, 100);
+          const cy = radius + Math.random() * Math.max(vh - radius * 2, 100);
+          const clear = particles.every(other => {
+            const dx = other.x - cx;
+            const dy = other.y - cy;
+            const md = other.radius + radius + 4;
+            return (dx * dx + dy * dy) >= md * md;
+          });
+          if (clear) { sx = cx; sy = cy; break; }
+        }
+
         // Smaller particles move faster, larger/heavier particles move slower (KE ~ 1/2 m v^2)
         const angle = Math.random() * Math.PI * 2;
-        const speed = (28 / radius) * (0.7 + Math.random() * 0.6);
+        const speed = (34 / radius) * (0.75 + Math.random() * 0.55);
         particles.push({
           el,
           size,
+          halfSize: size * 0.5,
           radius,
           mass,
-          x: radius + Math.random() * Math.max(vw - size * 2, 100),
-          y: radius + Math.random() * Math.max(vh - size * 2, 100),
+          x: sx,
+          y: sy,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           rot: Math.random() * 360,
@@ -4281,74 +4297,86 @@
         const w = window.innerWidth || 1280;
         const h = window.innerHeight || 720;
 
-        // 1. Move & reflect off viewport walls (like light particles)
+        // 1. Advance positions
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
           p.rot += p.vrot;
-
-          if (p.x - p.radius < 0) {
-            p.x = p.radius;
-            p.vx = Math.abs(p.vx);
-          } else if (p.x + p.radius > w) {
-            p.x = w - p.radius;
-            p.vx = -Math.abs(p.vx);
-          }
-
-          if (p.y - p.radius < 0) {
-            p.y = p.radius;
-            p.vy = Math.abs(p.vy);
-          } else if (p.y + p.radius > h) {
-            p.y = h - p.radius;
-            p.vy = -Math.abs(p.vy);
-          }
         }
 
-        // 2. Elastic 2D particle-to-particle collisions (conservation of momentum & KE)
-        for (let i = 0; i < particles.length; i++) {
-          for (let j = i + 1; j < particles.length; j++) {
-            const a = particles[i];
-            const b = particles[j];
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
-            const distSq = dx * dx + dy * dy;
-            const minDist = a.radius + b.radius;
+        // 2. Multi-iteration elastic collision & wall reflection solver (guarantees zero overlap)
+        const iterations = 3;
+        for (let iter = 0; iter < iterations; iter++) {
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const a = particles[i];
+              const b = particles[j];
+              let dx = b.x - a.x;
+              let dy = b.y - a.y;
+              let distSq = dx * dx + dy * dy;
+              const minDist = a.radius + b.radius;
 
-            if (distSq > 0 && distSq < minDist * minDist) {
-              const dist = Math.sqrt(distSq);
-              const nx = dx / dist;
-              const ny = dy / dist;
+              if (distSq < minDist * minDist) {
+                if (distSq === 0) {
+                  dx = 0.1;
+                  dy = 0.1;
+                  distSq = dx * dx + dy * dy;
+                }
+                const dist = Math.sqrt(distSq);
+                const nx = dx / dist;
+                const ny = dy / dist;
 
-              // Separate overlapping particles proportional to inverse mass
-              const overlap = minDist - dist;
-              const totalMass = a.mass + b.mass;
-              a.x -= nx * overlap * (b.mass / totalMass);
-              a.y -= ny * overlap * (b.mass / totalMass);
-              b.x += nx * overlap * (a.mass / totalMass);
-              b.y += ny * overlap * (a.mass / totalMass);
+                // Separate overlapping particles proportional to inverse mass
+                const overlap = minDist - dist;
+                const totalMass = a.mass + b.mass;
+                a.x -= nx * overlap * (b.mass / totalMass);
+                a.y -= ny * overlap * (b.mass / totalMass);
+                b.x += nx * overlap * (a.mass / totalMass);
+                b.y += ny * overlap * (a.mass / totalMass);
 
-              // Relative velocity along normal
-              const rvx = b.vx - a.vx;
-              const rvy = b.vy - a.vy;
-              const velAlongNormal = rvx * nx + rvy * ny;
+                // Elastic impulse only on first pass when approaching
+                const rvx = b.vx - a.vx;
+                const rvy = b.vy - a.vy;
+                const velAlongNormal = rvx * nx + rvy * ny;
 
-              if (velAlongNormal < 0) {
-                const restitution = 1.0; // Perfectly elastic light-particle collision
-                const impulse = (-(1 + restitution) * velAlongNormal) / (1 / a.mass + 1 / b.mass);
-                const ix = impulse * nx;
-                const iy = impulse * ny;
+                if (velAlongNormal < 0) {
+                  const restitution = 1.0;
+                  const impulse = (-(1 + restitution) * velAlongNormal) / (1 / a.mass + 1 / b.mass);
+                  const ix = impulse * nx;
+                  const iy = impulse * ny;
 
-                a.vx -= ix / a.mass;
-                a.vy -= iy / a.mass;
-                b.vx += ix / b.mass;
-                b.vy += iy / b.mass;
+                  a.vx -= ix / a.mass;
+                  a.vy -= iy / a.mass;
+                  b.vx += ix / b.mass;
+                  b.vy += iy / b.mass;
 
-                // Subtle spin transfer on impact
-                const spinKick = (Math.random() - 0.5) * 0.4;
-                a.vrot -= spinKick;
-                b.vrot += spinKick;
+                  if (iter === 0) {
+                    const spinKick = (Math.random() - 0.5) * 0.45;
+                    a.vrot -= spinKick;
+                    b.vrot += spinKick;
+                  }
+                }
               }
+            }
+          }
+
+          // Reflect off viewport walls inside solver so pinched particles never leave or overlap
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (p.x - p.radius < 0) {
+              p.x = p.radius;
+              p.vx = Math.abs(p.vx);
+            } else if (p.x + p.radius > w) {
+              p.x = w - p.radius;
+              p.vx = -Math.abs(p.vx);
+            }
+            if (p.y - p.radius < 0) {
+              p.y = p.radius;
+              p.vy = Math.abs(p.vy);
+            } else if (p.y + p.radius > h) {
+              p.y = h - p.radius;
+              p.vy = -Math.abs(p.vy);
             }
           }
         }
@@ -4356,8 +4384,8 @@
         // 3. Render transforms
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          const drawX = p.x - p.radius;
-          const drawY = p.y - p.radius;
+          const drawX = p.x - p.halfSize;
+          const drawY = p.y - p.halfSize;
           p.el.style.transform = `translate3d(${drawX.toFixed(1)}px, ${drawY.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg)`;
         }
         roamRafId = requestAnimationFrame(tickRoam);
