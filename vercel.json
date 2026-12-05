@@ -53,6 +53,34 @@
       "destination": "/privacy.html"
     },
     {
+      "source": "/api/auth/email-otp/send",
+      "destination": "/api/auth-otp?action=send&type=email"
+    },
+    {
+      "source": "/api/auth/email-otp/verify",
+      "destination": "/api/auth-otp?action=verify&type=email"
+    },
+    {
+      "source": "/api/doc-links",
+      "destination": "/api/doc-links"
+    },
+    {
+      "source": "/api/admin/doc-links",
+      "destination": "/api/doc-links?admin=1"
+    },
+    {
+      "source": "/api/admin/doc-links/toggle",
+      "destination": "/api/doc-links?action=toggle"
+    },
+    {
+      "source": "/api/admin/doc-links/delete",
+      "destination": "/api/doc-links?action=delete"
+    },
+    {
+      "source": "/api/admin/doc-modules",
+      "destination": "/api/doc-links?action=add-module"
+    },
+    {
       "source": "/api/auth/otp/send",
       "destination": "/api/auth-otp?action=send"
     },

@@ -68,10 +68,64 @@
       min-height: 720px;
     }
 
+    .hub-card.post-submission {
+      grid-template-columns: 310px 1fr;
+    }
+    .hub-card.post-submission .stepper-col {
+      display: none !important;
+    }
+
     @media (max-width: 1080px) {
       .hub-card {
         grid-template-columns: 270px 210px 1fr;
       }
+      .hub-card.post-submission {
+        grid-template-columns: 270px 1fr;
+      }
+    }
+
+    /* APN-005 Dynamic Document Registration Link Card */
+    .doc-reg-link-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--brand-orange);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 10px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .doc-reg-link-card h5 {
+      margin: 0 0 2px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--dark-blue);
+    }
+    .doc-reg-link-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .btn-doc-reg-cta {
+      background: var(--brand-orange);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-doc-reg-cta:hover {
+      background: var(--brand-orange-hover);
+      transform: translateY(-1px);
     }
 
     @media (max-width: 880px) {
@@ -1174,7 +1228,7 @@
   </a>
 
   <div class="hub-container">
-    <div class="hub-card">
+    <div class="hub-card" id="hubCard">
 
             <!-- ================= COLUMN 1: APNAZO BLUE SIDEBAR ================= -->
       <aside class="brand-sidebar">
@@ -1213,7 +1267,7 @@
       </aside>
 
       <!-- ================= COLUMN 2: VERTICAL STEPPER ================= -->
-      <nav class="stepper-col">
+      <nav class="stepper-col" id="onboardingSidebar">
         <div class="stepper-title">Complete these steps for easy onboarding</div>
         <div class="step-list">
           <div class="step-item active" id="navStep1" onclick="goToStep(1)">
@@ -1292,6 +1346,38 @@
                 <div style="font-size: 12.5px; color: var(--muted); margin-top: 8px; display:flex; align-items:center; justify-content:space-between;">
                   <span>Resend in <strong id="resendCountdown" style="color:var(--brand-orange); cursor:pointer;" onclick="handleResendClick()">25s</strong></span>
                   <span style="font-size:11.5px; color:var(--muted);">Check SMS inbox</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 18px; padding-top: 16px; border-top: 1px dashed #e2e8f0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <label style="margin:0;">Email ID <span class="opt">Optional</span></label>
+                <span id="emailVerifiedBadge" style="display:none; font-size:11.5px; font-weight:700; color:#15803d; background:#dcfce7; border:1px solid #86efac; padding:2px 8px; border-radius:999px;">&check; Email Verified</span>
+              </div>
+              <div class="input-wrap" style="position:relative;">
+                <input type="email" id="emailInput" placeholder="Enter your email address" oninput="handleEmailInput(this)" style="padding-right:138px;">
+                <button type="button" id="btnInlineSendEmailOtp" class="btn-inline-otp" onclick="handleSendEmailOtpClick()" style="background:linear-gradient(135deg, #0f43b3 0%, #2563eb 100%);">
+                  Send Email OTP
+                </button>
+              </div>
+              <div style="font-size:12px; color:var(--muted); margin-top:6px;">Email verification is optional. You can continue without providing an email address.</div>
+            </div>
+
+            <div id="emailOtpSection" style="display: none; margin-top: 14px; background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #e2e8f0;">
+              <div class="field" style="margin-bottom:0;">
+                <label>Enter 6-Digit Email OTP</label>
+                <div class="otp-boxes" style="margin:10px 0;">
+                  <input type="text" maxlength="1" class="email-otp-digit" oninput="moveEmailOtpFocus(this, 1)">
+                  <input type="text" maxlength="1" class="email-otp-digit" oninput="moveEmailOtpFocus(this, 2)">
+                  <input type="text" maxlength="1" class="email-otp-digit" oninput="moveEmailOtpFocus(this, 3)">
+                  <input type="text" maxlength="1" class="email-otp-digit" oninput="moveEmailOtpFocus(this, 4)">
+                  <input type="text" maxlength="1" class="email-otp-digit" oninput="moveEmailOtpFocus(this, 5)">
+                  <input type="text" maxlength="1" class="email-otp-digit" oninput="moveEmailOtpFocus(this, 6)">
+                </div>
+                <div style="font-size: 12px; color: var(--muted); display:flex; align-items:center; justify-content:space-between;">
+                  <span>Resend in <strong id="emailResendCountdown" style="color:var(--brand-blue); cursor:pointer;" onclick="handleEmailResendClick()">25s</strong></span>
+                  <span style="font-size:11.5px; color:var(--muted);">Independent of mobile OTP</span>
                 </div>
               </div>
             </div>
@@ -1523,8 +1609,8 @@
                 <input type="text" id="bizName" placeholder="e.g. Steel City Supermarket">
               </div>
               <div class="field">
-                <label id="ownerNameLabel">Owner Full Name * <span class="opt">As on PAN Card</span></label>
-                <input type="text" id="ownerName" placeholder="e.g. Ramesh Chandra Sahu">
+                <label id="ownerNameLabel">Owner Full Name (As on PAN Card) &ndash; <span class="opt">Optional</span></label>
+                <input type="text" id="ownerName" placeholder="e.g. Ramesh Chandra Sahu (Optional)">
               </div>
             </div>
 
@@ -1583,6 +1669,7 @@
             </div>
 
             <!-- Upload Hardcopy of PAN -->
+            <div class="doc-reg-link-slot" data-module-id="pan_card" data-position="before_upload"></div>
             <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Upload Hardcopy of PAN Card *</label>
             <div class="doc-upload-box" onclick="document.getElementById('panFileInput').click()">
               <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
@@ -1590,6 +1677,7 @@
               <div class="hint">JPG, PNG, PDF up to 5MB</div>
               <input type="file" id="panFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleDocUpload(this, 'pan')">
             </div>
+            <div class="doc-reg-link-slot" data-module-id="pan_card" data-position="after_upload"></div>
             <div class="doc-preview-chip" id="panDocChip">
               <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span id="panDocName">pan_document.jpg</span></div>
               <button class="btn-remove-doc" onclick="removeDoc('pan')">&times;</button>
@@ -1632,6 +1720,7 @@
                 </div>
               </div>
 
+              <div class="doc-reg-link-slot" data-module-id="gst_registration" data-position="before_upload"></div>
               <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px; margin-top:14px;">Upload Hardcopy of GST Certificate *</label>
               <div class="doc-upload-box" onclick="document.getElementById('gstFileInput').click()">
                 <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
@@ -1639,6 +1728,7 @@
                 <div class="hint">JPG, PNG, PDF up to 5MB</div>
                 <input type="file" id="gstFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleDocUpload(this, 'gst')">
               </div>
+              <div class="doc-reg-link-slot" data-module-id="gst_registration" data-position="after_upload"></div>
               <div class="doc-preview-chip" id="gstDocChip">
                 <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span id="gstDocName">gst_certificate.pdf</span></div>
                 <button class="btn-remove-doc" onclick="removeDoc('gst')">&times;</button>
@@ -1662,6 +1752,7 @@
                 <input type="text" id="genuineDocNum" placeholder="e.g. UDYAM-OD-27-0012345">
               </div>
 
+              <div class="doc-reg-link-slot" data-module-id="genuine_business_proof" data-position="before_upload"></div>
               <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Upload Hardcopy of Genuine Business Document *</label>
               <div class="doc-upload-box" onclick="document.getElementById('genuineFileInput').click()">
                 <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
@@ -1669,6 +1760,7 @@
                 <div class="hint">JPG, PNG, PDF up to 5MB</div>
                 <input type="file" id="genuineFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleDocUpload(this, 'genuine')">
               </div>
+              <div class="doc-reg-link-slot" data-module-id="genuine_business_proof" data-position="after_upload"></div>
               <div class="doc-preview-chip" id="genuineDocChip">
                 <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span id="genuineDocName">genuine_document.pdf</span></div>
                 <button class="btn-remove-doc" onclick="removeDoc('genuine')">&times;</button>
@@ -1713,6 +1805,7 @@
             </div>
 
             <!-- Upload Hardcopy of Passbook / Cheque -->
+            <div class="doc-reg-link-slot" data-module-id="bank_proof" data-position="before_upload"></div>
             <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Upload Hardcopy of Cancelled Cheque or Passbook *</label>
             <div class="doc-upload-box" onclick="document.getElementById('bankFileInput').click()">
               <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
@@ -1720,6 +1813,7 @@
               <div class="hint">JPG, PNG, PDF showing Account Number &amp; IFSC</div>
               <input type="file" id="bankFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleDocUpload(this, 'bank')">
             </div>
+            <div class="doc-reg-link-slot" data-module-id="bank_proof" data-position="after_upload"></div>
             <div class="doc-preview-chip" id="bankDocChip">
               <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span id="bankDocName">cancelled_cheque.jpg</span></div>
               <button class="btn-remove-doc" onclick="removeDoc('bank')">&times;</button>
@@ -1772,6 +1866,8 @@
             </div>
 
             <!-- Upload Hardcopy of Category Licence / ID -->
+            <div class="doc-reg-link-slot" id="s6DocLinkBefore" data-module-id="fssai_licence" data-position="before_upload"></div>
+            <div class="doc-reg-link-slot" id="s6RcLinkBefore" data-module-id="vehicle_rc" data-position="before_upload"></div>
             <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px; margin-top:14px;" id="s6UploadLabel">Upload Hardcopy of FSSAI / Category Licence *</label>
             <div class="doc-upload-box" onclick="document.getElementById('fssaiFileInput').click()">
               <span class="upload-icon" style="margin-bottom:8px; display:inline-block;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
@@ -1779,6 +1875,8 @@
               <div class="hint">JPG, PNG, PDF up to 5MB</div>
               <input type="file" id="fssaiFileInput" accept="image/*,.pdf" style="display:none;" onchange="handleDocUpload(this, 'fssai')">
             </div>
+            <div class="doc-reg-link-slot" id="s6DocLinkAfter" data-module-id="fssai_licence" data-position="after_upload"></div>
+            <div class="doc-reg-link-slot" id="s6RcLinkAfter" data-module-id="vehicle_rc" data-position="after_upload"></div>
             <div class="doc-preview-chip" id="fssaiDocChip">
               <div class="doc-name"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> <span id="fssaiDocName">licence_document.pdf</span></div>
               <button class="btn-remove-doc" onclick="removeDoc('fssai')">&times;</button>
@@ -1836,17 +1934,27 @@
             </div>
             <p class="stage-desc" style="max-width:540px; margin:0 auto 28px;">Your partner onboarding application is submitted and under review. Partner agreement is digitally signed and details are locked.</p>
 
-            <!-- ONLY TWO OPTIONS: 1) Download Application Summary 2) Go to Apnazo Home -->
+            <!-- APN-003: Apply for Another Service + Download Summary + Go to Apnazo Home -->
+            <div style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:16px; padding:18px 22px; max-width:560px; margin:0 auto 22px;">
+              <div style="font-size:13.5px; font-weight:700; color:var(--dark-blue); margin-bottom:4px;">Register your business for another available service on Apnazo.</div>
+              <div style="font-size:12px; color:var(--muted); margin-bottom:14px;">Your current application remains saved and under review. You won't need to repeat mobile verification.</div>
+              <button type="button" class="btn-save-continue" onclick="applyForAnotherService()" style="width:100%; justify-content:center; background:linear-gradient(135deg, #0f43b3 0%, #1d4ed8 100%); padding:13px 24px; font-size:14.5px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Apply for Another Service</span>
+              </button>
+            </div>
+
             <div style="display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap; margin-bottom:20px;">
               <button type="button" class="btn-save-continue" onclick="printApplicationSummary()" style="padding:14px 28px; font-size:14.5px;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Download Application Summary</span>
+                <span>Download Summary</span>
               </button>
               <a href="/" class="btn-back" style="text-decoration:none; padding:14px 28px; font-size:14.5px; display:inline-flex; align-items:center; gap:8px; border-radius:12px; font-weight:700;">
                 <span>Go to Apnazo Home</span>
                 <span>&rarr;</span>
               </a>
             </div>
+            <div id="multiAppListBox" style="max-width:560px; margin:0 auto; text-align:left; display:none;"></div>
           </div>
 
           <!-- Dossier is defined at document root for pristine 2-page printing without empty pages -->
@@ -1888,12 +1996,13 @@
             </div>
           </div>
 
-          <div style="text-align:center; display:flex; justify-content:center; gap:12px;">
+          <div style="text-align:center; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
             <button type="button" class="btn-back" onclick="refreshSellerStatus()" style="display:inline-flex; align-items:center; gap:6px;">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
               <span>Refresh Status</span>
             </button>
             <button type="button" class="btn-save-continue" onclick="viewSubmittedSummary()" style="width:auto; padding:12px 24px;"><span>View Submitted Dossier</span></button>
+            <button type="button" class="btn-save-continue" onclick="applyForAnotherService()" style="width:auto; padding:12px 24px; background:linear-gradient(135deg, #0f43b3 0%, #1d4ed8 100%);"><span>+ Apply for Another Service</span></button>
           </div>
         </div>
 
@@ -1938,8 +2047,9 @@
               </div>
             </div>
 
-            <div style="display:flex; justify-content:center; gap:12px;">
+            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
               <button type="button" class="btn-save-continue" onclick="viewSubmittedSummary()" style="width:auto; padding:12px 24px;"><span>View Full Partner Dossier</span></button>
+              <button type="button" class="btn-save-continue" onclick="applyForAnotherService()" style="width:auto; padding:12px 24px; background:linear-gradient(135deg, #0f43b3 0%, #1d4ed8 100%);"><span>+ Apply for Another Service</span></button>
               <button type="button" class="btn-back" onclick="logoutSeller()">Logout</button>
             </div>
           </div>
@@ -2303,6 +2413,11 @@
       step: 1,
       mobile: '',
       verified: false,
+      email: '',
+      emailVerified: false,
+      isNewApplication: false,
+      isSubmitting: false,
+      applications: [],
       businessRole: 'Retail & Grocery',
       categories: [],
       pincode: '',
@@ -2795,11 +2910,10 @@
       }
       if (stepNum === 3) {
         const bizName = (document.getElementById('bizName')?.value || state.bizName || '').trim();
-        const ownerName = (document.getElementById('ownerName')?.value || state.ownerName || '').trim();
         const pin = (document.getElementById('pincodeInput')?.value || state.pincode || '').replace(/\D/g, '');
         const addr = (document.getElementById('bizAddress')?.value || state.bizAddress || '').trim();
         const hasCategory = state.categories && state.categories.length > 0;
-        return !!(bizName && ownerName && pin.length === 6 && addr && hasCategory);
+        return !!(bizName && pin.length === 6 && addr && hasCategory);
       }
       if (stepNum === 4) {
         const pan = (document.getElementById('panNumber')?.value || state.panNumber || '').trim();
@@ -2852,6 +2966,18 @@
     }
 
     // STEP ROUTING
+    function setPostSubmissionLayout(isPostSubmission) {
+      const hubCard = document.getElementById('hubCard');
+      const sidebar = document.getElementById('onboardingSidebar');
+      if (isPostSubmission) {
+        if (hubCard) hubCard.classList.add('post-submission');
+        if (sidebar) sidebar.style.display = 'none';
+      } else {
+        if (hubCard) hubCard.classList.remove('post-submission');
+        if (sidebar) sidebar.style.display = 'flex';
+      }
+    }
+
     function goToStep(num) {
       // Check if application is submitted and locked
       if ((state.submitted || state.agreementSigned) && num < 8 && !state.allowEdit) {
@@ -2861,8 +2987,8 @@
 
       state.completedSteps = state.completedSteps || [];
       state.step = num;
-      const sidebar = document.getElementById('onboardingSidebar');
-      if (sidebar) sidebar.style.display = 'block';
+      // APN-004: Hide onboarding progress sidebar ONLY after successful completion (Step 8)
+      setPostSubmissionLayout(num === 8);
 
       document.querySelectorAll('.step-view').forEach(v => v.classList.remove('active'));
       const activeView = document.getElementById('viewStep' + num);
@@ -2901,8 +3027,16 @@
         detectRealtimeLocation(true);
       }
 
+      if (num === 4 || num === 5 || num === 6) {
+        if (num === 6) {
+          syncStep6DocModuleSlots();
+        }
+        loadDocRegistrationLinks();
+      }
+
       if (num === 8) {
         populateSummaryDossier(state.applicationId);
+        renderMultiApplicationList();
       }
 
       updateStepButtonValidity(num);
@@ -3112,6 +3246,153 @@
       }
     }
 
+    let emailCountdownInterval = null;
+    let lastSentEmail = '';
+
+    function handleEmailInput(input) {
+      const val = (input.value || '').trim();
+      state.email = val;
+      if (state.emailVerified && val.toLowerCase() !== lastSentEmail.toLowerCase()) {
+        state.emailVerified = false;
+        const badge = document.getElementById('emailVerifiedBadge');
+        if (badge) badge.style.display = 'none';
+        const btn = document.getElementById('btnInlineSendEmailOtp');
+        if (btn) {
+          btn.className = 'btn-inline-otp';
+          btn.style.background = 'linear-gradient(135deg, #0f43b3 0%, #2563eb 100%)';
+          btn.innerText = 'Send Email OTP';
+          btn.disabled = false;
+        }
+      }
+      saveDraft();
+    }
+
+    function isValidEmailFormat(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
+    }
+
+    function handleSendEmailOtpClick() {
+      const emailInput = document.getElementById('emailInput');
+      const email = (emailInput?.value || '').trim().toLowerCase();
+      if (!email) {
+        showToast('info', 'Email Optional', 'Enter an email address to verify, or proceed directly after mobile verification.');
+        return;
+      }
+      if (!isValidEmailFormat(email)) {
+        showToast('warning', 'Invalid Email', 'Please enter a valid email address (e.g. name@example.com).');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      const btn = document.getElementById('btnInlineSendEmailOtp');
+      const otpSec = document.getElementById('emailOtpSection');
+      if (btn) {
+        btn.innerText = 'Sending...';
+        btn.disabled = true;
+      }
+
+      fetch(API_BASE + '/api/auth/email-otp/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.success === false) {
+          if (btn) { btn.innerText = 'Send Email OTP'; btn.disabled = false; }
+          showToast('warning', 'Email OTP Error', data.error || 'Could not send email OTP.');
+          return;
+        }
+        lastSentEmail = email;
+        state.email = email;
+        if (otpSec) otpSec.style.display = 'block';
+        if (btn) { btn.innerText = 'Resend Email OTP'; btn.disabled = false; }
+        showToast('success', 'Email OTP Sent', `6-digit verification code sent to ${email}.`);
+        startEmailCountdown(25);
+        const first = document.querySelector('.email-otp-digit');
+        if (first) first.focus();
+      })
+      .catch(() => {
+        if (btn) { btn.innerText = 'Send Email OTP'; btn.disabled = false; }
+        showToast('warning', 'Email OTP Unavailable', 'Email OTP failed, but your mobile verification and onboarding remain unaffected.');
+      });
+    }
+
+    function startEmailCountdown(seconds) {
+      clearInterval(emailCountdownInterval);
+      let rem = seconds;
+      const el = document.getElementById('emailResendCountdown');
+      if (el) el.innerText = rem + 's';
+      emailCountdownInterval = setInterval(() => {
+        rem--;
+        if (rem <= 0) {
+          clearInterval(emailCountdownInterval);
+          if (el) el.innerText = 'Resend Now';
+        } else if (el) {
+          el.innerText = rem + 's';
+        }
+      }, 1000);
+    }
+
+    function handleEmailResendClick() {
+      const el = document.getElementById('emailResendCountdown');
+      if (el && el.innerText === 'Resend Now') {
+        handleSendEmailOtpClick();
+      }
+    }
+
+    function moveEmailOtpFocus(el, idx) {
+      el.value = el.value.replace(/\D/g, '');
+      const boxes = document.querySelectorAll('.email-otp-digit');
+      if (el.value && idx < boxes.length) {
+        boxes[idx].focus();
+      }
+      const code = Array.from(boxes).map(b => b.value).join('');
+      if (code.length === 6) {
+        verifyEmailOtpCode();
+      }
+    }
+
+    function verifyEmailOtpCode() {
+      const email = (document.getElementById('emailInput')?.value || '').trim().toLowerCase();
+      const otp = Array.from(document.querySelectorAll('.email-otp-digit')).map(d => d.value).join('');
+      if (!email || otp.length < 6) return;
+
+      const btn = document.getElementById('btnInlineSendEmailOtp');
+      if (btn) btn.innerText = 'Verifying...';
+
+      fetch(API_BASE + '/api/auth/email-otp/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, otp })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data && (data.success || data.verified)) {
+          state.email = email;
+          state.emailVerified = true;
+          const badge = document.getElementById('emailVerifiedBadge');
+          if (badge) badge.style.display = 'inline-block';
+          const otpSec = document.getElementById('emailOtpSection');
+          if (otpSec) otpSec.style.display = 'none';
+          if (btn) {
+            btn.className = 'btn-inline-otp verified';
+            btn.innerText = '✓ Verified';
+            btn.disabled = true;
+          }
+          showToast('success', 'Email Verified', `${email} verified successfully.`);
+          saveDraft();
+        } else {
+          if (btn) { btn.innerText = 'Send Email OTP'; btn.disabled = false; }
+          showToast('warning', 'Invalid Email OTP', data.error || 'Incorrect email OTP.');
+        }
+      })
+      .catch(() => {
+        if (btn) { btn.innerText = 'Send Email OTP'; btn.disabled = false; }
+        showToast('warning', 'Verification Failed', 'Could not verify email OTP right now.');
+      });
+    }
+
     function startCountdown(sec) {
       let count = sec;
       const el = document.getElementById('resendCountdown');
@@ -3199,6 +3480,21 @@
         if (state.referralCode) {
           const ref = document.getElementById('referralCode');
           if (ref) ref.value = state.referralCode;
+        }
+        if (state.email) {
+          const emailEl = document.getElementById('emailInput');
+          if (emailEl) emailEl.value = state.email;
+          lastSentEmail = state.email;
+          if (state.emailVerified) {
+            const badge = document.getElementById('emailVerifiedBadge');
+            if (badge) badge.style.display = 'inline-block';
+            const eBtn = document.getElementById('btnInlineSendEmailOtp');
+            if (eBtn) {
+              eBtn.className = 'btn-inline-otp verified';
+              eBtn.innerText = '✓ Verified';
+              eBtn.disabled = true;
+            }
+          }
         }
 
         // Step 2
@@ -3641,12 +3937,6 @@
         if (el) { el.focus(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
         return;
       }
-      if (!ownerName) {
-        showToast('warning', 'Owner Name Required', 'Please enter Owner Full Name as on PAN Card.');
-        const el = document.getElementById('ownerName');
-        if (el) { el.focus(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-        return;
-      }
       if (!state.categories || state.categories.length === 0) {
         showToast('warning', 'Category Required', 'Please select or add at least one category or service tag.');
         const el = document.getElementById('categorySearchInput');
@@ -3981,11 +4271,16 @@
 
     // STEP 7: AGREEMENT & COMPLETE
     function submitAgreementAndContinue() {
+      if (state.isSubmitting) return;
       const checked = document.getElementById('agreeCheckbox').checked;
       if (!checked) {
         showToast('warning', 'Agreement Required', 'Please check the box to accept the Partner Agreement.');
         return;
       }
+
+      state.isSubmitting = true;
+      const btn7 = document.getElementById('btnStep7Next');
+      if (btn7) btn7.disabled = true;
 
       state.agreementSigned = true;
       state.submitted = true;
@@ -3996,15 +4291,22 @@
 
       // Prepare payload to save
       const payload = {
+        id: state.isNewApplication ? undefined : (state.applicationId || undefined),
+        isNewApplication: !!state.isNewApplication,
         mobile: state.mobile,
+        email: state.email || document.getElementById('emailInput')?.value.trim() || '',
+        emailVerified: !!state.emailVerified,
+        referralCode: state.referralCode || document.getElementById('referralCode')?.value.trim() || '',
         basics: {
           bizName: document.getElementById('bizName').value.trim(),
-          ownerName: document.getElementById('ownerName').value.trim(),
+          ownerName: (document.getElementById('ownerName').value || '').trim(),
+          email: state.email || document.getElementById('emailInput')?.value.trim() || '',
+          emailVerified: !!state.emailVerified,
           category: state.businessRole,
           categories: state.categories,
           address: document.getElementById('bizAddress').value.trim(),
           pincode: state.pincode,
-          city: 'Rourkela',
+          city: state.cityState || 'Rourkela',
           state: 'Odisha',
           retailChannel: (state.retailChannels && state.retailChannels[0]?.channel) || 'Direct',
           retailChannels: state.retailChannels || [],
@@ -4048,14 +4350,22 @@
       })
       .then(res => res.json())
       .then(data => {
+        state.isSubmitting = false;
+        state.isNewApplication = false;
         const saved = data && data.seller ? data.seller : payload;
         state.existingSeller = saved;
         if (saved.id) state.applicationId = saved.id;
+        state.applications = state.applications || [];
+        if (saved.id && !state.applications.some(a => a.id === saved.id)) {
+          state.applications.unshift(saved);
+        }
         populateSummaryDossier(state.applicationId);
         showToast('success', 'Application Submitted', 'Your registration is submitted and locked for review.');
         goToStep(8);
       })
       .catch(() => {
+        state.isSubmitting = false;
+        state.isNewApplication = false;
         state.existingSeller = payload;
         populateSummaryDossier(state.applicationId);
         showToast('success', 'Application Submitted', 'Registration received.');
@@ -4073,6 +4383,7 @@
             const s = res.seller;
             state.existingSeller = s;
             state.applicationId = s.id;
+            if (Array.isArray(res.applications)) state.applications = res.applications;
             
             const dec = (s.decision || '').toUpperCase();
             const stat = (s.status || '').toLowerCase();
@@ -4101,8 +4412,7 @@
 
     function showSellerPending(seller) {
       hideAllViews();
-      const sidebar = document.getElementById('onboardingSidebar');
-      if (sidebar) sidebar.style.display = 'none';
+      setPostSubmissionLayout(true);
 
       const s = seller || state.existingSeller || {};
       const basics = s.basics || {};
@@ -4129,8 +4439,7 @@
 
     function showSellerDashboard(seller) {
       hideAllViews();
-      const sidebar = document.getElementById('onboardingSidebar');
-      if (sidebar) sidebar.style.display = 'none';
+      setPostSubmissionLayout(true);
 
       const s = seller || state.existingSeller || {};
       const basics = s.basics || {};
@@ -4214,9 +4523,87 @@
     }
 
     function viewSubmittedSummary() {
-      const sidebar = document.getElementById('onboardingSidebar');
-      if (sidebar) sidebar.style.display = 'block';
+      setPostSubmissionLayout(true);
       goToStep(8);
+    }
+
+    // APN-003: Apply for Another Service without repeating mobile verification
+    function applyForAnotherService() {
+      state.isNewApplication = true;
+      state.applicationId = null;
+      state.submitted = false;
+      state.agreementSigned = false;
+      state.allowEdit = false;
+      state.isSubmitting = false;
+      state.completedSteps = [1];
+      state.categories = [];
+      state.retailChannels = [];
+      state.socialChannels = [];
+      state.documents = { pan: null, gst: null, genuine: null, bank: null, fssai: null };
+      state.fssaiNumber = '';
+      state.fssaiExpiryDate = '';
+      state.agreedTerms = false;
+
+      // Clear service-specific DOM fields & file chips while preserving mobile/email verification
+      ['fssaiNumber', 'fssaiExpiryDate', 'categorySearchInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const agreeCb = document.getElementById('agreeCheckbox');
+      if (agreeCb) agreeCb.checked = false;
+      const btn7 = document.getElementById('btnStep7Next');
+      if (btn7) btn7.disabled = false;
+      ['panDocChip', 'gstDocChip', 'genuineDocChip', 'bankDocChip', 'fssaiDocChip'].forEach(id => {
+        const chip = document.getElementById(id);
+        if (chip) chip.classList.remove('active');
+      });
+
+      setPostSubmissionLayout(false);
+      saveDraft();
+      showToast('info', 'New Service Application', 'Select the new business or service you want to register on Apnazo.');
+      goToStep(2);
+    }
+
+    function renderMultiApplicationList() {
+      const box = document.getElementById('multiAppListBox');
+      if (!box) return;
+      const apps = state.applications || [];
+      if (apps.length <= 1) {
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">Your Submitted Service Applications (${apps.length})</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${apps.map(app => `
+            <div style="display:flex; justify-content:space-between; align-items:center; background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px 14px; font-size:12.5px;">
+              <div>
+                <strong style="color:var(--dark-blue);">${app.basics?.bizName || 'Apnazo Store'}</strong>
+                <span style="color:var(--muted);"> · ${app.basics?.category || 'Service'}</span>
+                <div style="font-size:11px; font-family:monospace; color:var(--muted);">${app.id} · ${app.status || 'Under Review'}</div>
+              </div>
+              <button type="button" class="btn-back" style="padding:6px 12px; font-size:11.5px;" onclick="downloadSpecificAppSummary('${app.id}')">Download PDF</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function downloadSpecificAppSummary(appId) {
+      const app = (state.applications || []).find(a => a.id === appId);
+      if (!app) return;
+      state.applicationId = app.id;
+      if (app.basics) {
+        state.bizName = app.basics.bizName || '';
+        state.ownerName = app.basics.ownerName || '';
+        state.businessRole = app.basics.category || '';
+        state.categories = app.basics.categories || [];
+        state.bizAddress = app.basics.address || '';
+        state.pincode = app.basics.pincode || '';
+      }
+      populateSummaryDossier(app.id);
+      window.print();
     }
 
     function refreshSellerStatus() {
@@ -4321,6 +4708,84 @@
       }
     }
 
+    // APN-005: Dynamic Document Registration Links Loader & Renderer
+    let cachedDocLinks = [];
+    function syncStep6DocModuleSlots() {
+      const licType = document.getElementById('licenceTypeSelect')?.value || state.licenceType || 'FSSAI';
+      const slotBefore = document.getElementById('s6DocLinkBefore');
+      const slotAfter = document.getElementById('s6DocLinkAfter');
+      const rcBefore = document.getElementById('s6RcLinkBefore');
+      const rcAfter = document.getElementById('s6RcLinkAfter');
+
+      let modId = 'fssai_licence';
+      if (licType === 'Commercial Driving Licence' || state.businessRole === 'Taxi & City Rides') {
+        modId = 'driving_licence';
+      } else if (licType === 'Trade') {
+        modId = 'trade_licence';
+      } else if (licType === 'Skill Certificate') {
+        modId = 'skill_certificate';
+      } else if (licType === 'Exempt') {
+        modId = '';
+      }
+      if (slotBefore) slotBefore.setAttribute('data-module-id', modId);
+      if (slotAfter) slotAfter.setAttribute('data-module-id', modId);
+
+      const showRc = (modId === 'driving_licence');
+      if (rcBefore) rcBefore.style.display = showRc ? 'block' : 'none';
+      if (rcAfter) rcAfter.style.display = showRc ? 'block' : 'none';
+    }
+
+    function loadDocRegistrationLinks() {
+      fetch(API_BASE + '/api/doc-links')
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.success && Array.isArray(data.links)) {
+            cachedDocLinks = data.links;
+            renderDocRegistrationLinks();
+          }
+        })
+        .catch(() => {
+          // Missing/unreachable config must never break document verification page
+        });
+    }
+
+    function renderDocRegistrationLinks() {
+      document.querySelectorAll('.doc-reg-link-slot').forEach(slot => {
+        const modId = slot.getAttribute('data-module-id');
+        const pos = slot.getAttribute('data-position');
+        if (!modId) {
+          slot.innerHTML = '';
+          return;
+        }
+        const cfg = cachedDocLinks.find(l =>
+          l.module_id === modId &&
+          l.is_enabled !== false &&
+          l.registration_url &&
+          (l.display_position || 'before_upload') === pos
+        );
+        if (!cfg) {
+          slot.innerHTML = '';
+          return;
+        }
+        const safeHeading = String(cfg.heading || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeDesc = String(cfg.description || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeBtn = String(cfg.button_label || 'Apply Now').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeUrl = String(cfg.registration_url || '').replace(/"/g, '&quot;');
+        slot.innerHTML = `
+          <div class="doc-reg-link-card">
+            <div style="flex:1; min-width:200px;">
+              <h5>${safeHeading}</h5>
+              ${safeDesc ? `<p>${safeDesc}</p>` : ''}
+            </div>
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn-doc-reg-cta">
+              <span>${safeBtn}</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        `;
+      });
+    }
+
     function handleLicenceTypeChange(val) {
       const expiryField = document.getElementById('s6ExpiryField');
       if (val === 'Exempt' || val === 'Skill Certificate') {
@@ -4328,6 +4793,8 @@
       } else {
         if (expiryField) expiryField.style.display = 'block';
       }
+      syncStep6DocModuleSlots();
+      renderDocRegistrationLinks();
     }
 
     // POPULATE SUMMARY IN STEP 8 WITH COMPLETE USER INPUTS
@@ -4501,7 +4968,6 @@
       
       const missing = [];
       if (!bizName) missing.push('Business Name');
-      if (!ownerName) missing.push('Owner Name');
       if (!pan || pan.length < 8) missing.push('Valid PAN');
       if (!bankAcc) missing.push('Bank Account Number');
       if (!ifsc) missing.push('Bank IFSC Code');
